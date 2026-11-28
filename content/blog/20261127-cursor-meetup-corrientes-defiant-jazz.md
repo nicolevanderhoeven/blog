@@ -11,7 +11,7 @@ The talk is about [The Defiant Jazz Incident](/projects/defiant-jazz/), a murder
 
 ## Slides and video
 
-- [Slides (in Spanish) on Grafana Play](https://play.grafana.org/a/grafana-assistant-app/pages/el-caso-defiant-jazz-un-murder-mystery-para-detectives-con-ia-088f84d1c5dd): the deck is a Grafana Page.
+- [Slides (in Spanish) on Grafana Play](https://gra.fan/djes): the deck is a Grafana Page.
 - The video below is a rehearsal I recorded of the talk beforehand, not a recording of the meetup itself.
 
 {{< youtube dSmAqCTYRes >}}
