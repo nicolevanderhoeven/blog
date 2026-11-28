@@ -10,7 +10,7 @@ Below is a list of places I've spoken at, including conferences, events, and pod
 
 ## Upcoming
 
-27/11   **[Cursor Meetup Corrientes](https://luma.com/spacexai-wp9v)**: (Corrientes, Argentina, virtual) _El caso Defiant Jazz: un murder mystery para detectives con IA_ (Spanish).
+27/11   **[Cursor Meetup Corrientes](https://luma.com/spacexai-wp9v)**: (Corrientes, Argentina, virtual) _[El caso Defiant Jazz: un murder mystery para detectives con IA](/blog/20261127-cursor-meetup-corrientes-defiant-jazz/)_ (Spanish).
 
 07/12   **[Open Source Summit Japan 2026](https://events.linuxfoundation.org/open-source-summit-japan/program/schedule/)**: (Tokyo, Japan) _[The Observability Gambit: Can Traces Predict When an LLM Blunders?](https://sched.co/2YNOs)_ — joint talk with [Sonal Gaud](https://sched.co/2YNOs) (Accenture) (English).
 
