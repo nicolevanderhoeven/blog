@@ -10,25 +10,25 @@ Below is a list of places I've spoken at, including conferences, events, and pod
 
 ## Upcoming
 
-27/11   **[Cursor Meetup Corrientes](https://luma.com/spacexai-wp9v)**: (Corrientes, Argentina, virtual) _[El caso Defiant Jazz: un murder mystery para detectives con IA](/blog/20261127-cursor-meetup-corrientes-defiant-jazz/)_ (Spanish).
-
 07/12   **[Open Source Summit Japan 2026](https://events.linuxfoundation.org/open-source-summit-japan/program/schedule/)**: (Tokyo, Japan) _[The Observability Gambit: Can Traces Predict When an LLM Blunders?](https://sched.co/2YNOs)_ — joint talk with [Sonal Gaud](https://sched.co/2YNOs) (Accenture) (English).
 
 07/12   **Grafana & Friends Tokyo**: (Tokyo, Japan) _Debugging a Murder: Live Observability with Grafana Assistant_ (English).
 
 ## 2026
 
-08/10   **[HUSTEF 2026](https://hustef.com/)**: (Budapest, Hungary) _[Roundtable: How We Really Use AI in Testing](/blog/20261008-ai-testing-roundtable-hustef/)_ (panel) (English).
-
-07/10   **[HUSTEF 2026](https://hustef.com/nicole_van_der_hoeven_2026/)**: (Budapest, Hungary) _[Asimov's Zeroth Law of Robotics: Testing for AI](/blog/20261007-asimovs-zeroth-law-testing-for-ai-hustef/)_ (English).
-
-30/07   **[KubeCon + CloudNativeCon Japan 2026](https://events.linuxfoundation.org/kubecon-cloudnativecon-japan/)**: (Yokohama, Japan) _[The Great Doubt: What Building an AI Agent Taught Us About Trust](/blog/20260730-the-great-doubt-kubecon-japan/)_ (English).
-
 21/03   **[PKM Summit 2026](https://pkmsummit.com/)**: (Utrecht, the Netherlands) _[Do Androids Dream of Second Brains?](/blog/20260321-do-androids-dream-of-second-brains/)_ (English).
 
 26/03   **[Grafana & Friends Lisbon Meetup](https://www.meetup.com/grafana-friends-lisboa/events/313572885/)**: (Lisbon, Portugal) _[Let There Be Dashboards: Introducing Grafana Assistant](/blog/20260326-let-there-be-dashboards/)_ (English).
 
 26/05   **[ExpoQA Madrid 2026](https://expoqa.eu/events/cd1-t1-kn2/)**: (Madrid, Spain) _[Asimov's Zeroth Law of Robotics: Observability for AI](/blog/20260526-asimovs-zeroth-law-expoqa-madrid/)_ (English).
+
+30/07   **[KubeCon + CloudNativeCon Japan 2026](https://events.linuxfoundation.org/kubecon-cloudnativecon-japan/)**: (Yokohama, Japan) _[The Great Doubt: What Building an AI Agent Taught Us About Trust](/blog/20260730-the-great-doubt-kubecon-japan/)_ (English).
+
+07/10   **[HUSTEF 2026](https://hustef.com/nicole_van_der_hoeven_2026/)**: (Budapest, Hungary) _[Asimov's Zeroth Law of Robotics: Testing for AI](/blog/20261007-asimovs-zeroth-law-testing-for-ai-hustef/)_ (English).
+
+08/10   **[HUSTEF 2026](https://hustef.com/)**: (Budapest, Hungary) _[Roundtable: How We Really Use AI in Testing](/blog/20261008-ai-testing-roundtable-hustef/)_ (panel) (English).
+
+27/11   **[Cursor Meetup Corrientes](https://luma.com/spacexai-wp9v)**: (Corrientes, Argentina, virtual) _[El caso Defiant Jazz: un murder mystery para detectives con IA](/blog/20261127-cursor-meetup-corrientes-defiant-jazz/)_ (Spanish).
 
 ## 2025
 
