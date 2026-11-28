@@ -12,7 +12,7 @@ Below is a list of places I've spoken at, including conferences, events, and pod
 
 07/12   **[Open Source Summit Japan 2026](https://events.linuxfoundation.org/open-source-summit-japan/program/schedule/)**: (Tokyo, Japan) _[The Observability Gambit: Can Traces Predict When an LLM Blunders?](https://sched.co/2YNOs)_ — joint talk with [Sonal Gaud](https://sched.co/2YNOs) (Accenture) (English).
 
-07/12   **Grafana & Friends Tokyo**: (Tokyo, Japan) _Debugging a Murder: Live Observability with Grafana Assistant_ (English).
+07/12   **[Grafana Meetup Japan #11](https://grafana-meetup-japan.connpass.com/event/413491/)**: (Tokyo, Japan) _Debugging a Murder: Live Observability with Grafana Assistant_ (English).
 
 ## 2026
 
