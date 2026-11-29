@@ -2,7 +2,9 @@
 title: "Shumichi"
 date: 2026-11-01
 weight: 80
-summary: "A shared trip planner and travel logbook in the style of a goshuincho, the stamp book pilgrims carry from temple to temple. It is used by a small private group and is not public yet."
+summary: "A shared trip planner and travel logbook in the style of a goshuincho, the stamp book pilgrims carry from temple to temple. You can try it at shumichi.com; the source is not public yet."
+live: https://shumichi.com
+live_label: "Visit the app"
 tags: ["travel", "web-app", "ai", "personal-project"]
 tech_stack:
   - "Web app"
@@ -14,7 +16,7 @@ draft: false
 
 ## Who it's for
 
-It is a personal project, used by a small private group to plan trips together. It is private for now, so there is no public link or source code.
+It is a personal project, used by a small private group to plan trips together. You can try it at [shumichi.com](https://shumichi.com), where you sign in with an email link, and only people invited to a trip can get in. The source code is not public yet.
 
 ## What it does
 
