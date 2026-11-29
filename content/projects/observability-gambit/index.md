@@ -3,7 +3,7 @@ title: "The Observability Gambit"
 date: 2026-11-01
 weight: 90
 summary: "Can OpenTelemetry traces predict when an LLM blunders? An LLM agent plays chess against Stockfish, and every move is a trace. A joint project with Sonal Gaud."
-repo: https://gra.fan/gambitrepo
+repo: https://github.com/sonalgaud12/Observability-Gambit
 tags: ["observability", "opentelemetry", "ai", "chess", "go"]
 tech_stack:
   - "Go"
@@ -39,4 +39,4 @@ Everything is written in Go and runs locally with Docker.
 
 ## Links
 
-- [Source code on GitHub](https://gra.fan/gambitrepo)
+- [Source code on GitHub](https://github.com/sonalgaud12/Observability-Gambit)
