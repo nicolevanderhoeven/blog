@@ -5,7 +5,7 @@ draft: false
 tags: ["observability", "ai", "grafana labs", "grafana", "mcp", "defiant jazz", "grafana pages", "grafana assistant", "video"]
 ---
 
-The Defiant Jazz Incident, the murder mystery I've been building, is out today. Here's the launch video:
+The Defiant Jazz Incident, the murder mystery I've been building, is out today. Here's the launch video, edited by Alex Böhm:
 
 {{< youtube XGcYWstYP44 >}}
 
