@@ -23,6 +23,8 @@ draft: false
 
 Kipsake recorded everything it could: badges, doors, chat, sleep rings, power, microphones, cameras, sleep bands, and personnel records. Your job is to work out who did it, and the only way to do that is through the telemetry.
 
+{{< youtube XGcYWstYP44 >}}
+
 ## How it works
 
 The case file is a set of logs, metrics, and traces. A loader sends them to [Grafana Loki](https://grafana.com/oss/loki/), Prometheus or Mimir, and [Grafana Tempo](https://grafana.com/oss/tempo/), either in Grafana Cloud or in a local Docker stack, and you investigate from there with whatever you like: Grafana itself, Grafana Assistant, an MCP server, `gcx`, or the AI agent of your choice. The data is deliberately messy. Some devices lose clock sync during the outage, some records arrive late, and not everyone on the Sleep Floor remembers what their body did.
