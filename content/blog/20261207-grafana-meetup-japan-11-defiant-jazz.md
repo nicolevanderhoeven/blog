@@ -5,9 +5,9 @@ draft: false
 tags: ["observability", "presentation", "ai", "grafana labs", "grafana", "grafana assistant", "defiant jazz", "grafana pages", "meetup", "japan"]
 ---
 
-Today I'm speaking at Grafana Meetup Japan #11 in Tokyo, at Grafana Labs Japan (Ginza EBC). Doors open at 18:30 JST and the programme runs from 19:00 to 21:30. The event page is on [connpass](https://grafana-meetup-japan.connpass.com/event/413491/).
+Today I spoke at Grafana Meetup Japan #11 in Tokyo, at Grafana Labs Japan (Ginza EBC). Doors opened at 18:30 JST and the programme ran from 19:00 to 21:30. The event page is on [connpass](https://grafana-meetup-japan.connpass.com/event/413491/).
 
-My talk is *Debugging a Murder: Live Observability with Grafana Assistant*, from 19:10 to 19:40. It's 30 minutes and interactive: the audience investigates with me. Also on the programme are Mitsuhiro Tanda from Grafana Labs with *gcx入門*, and Toma Suzuki from NTT DATA.
+My talk was *Debugging a Murder: Live Observability with Grafana Assistant*, from 19:10 to 19:40. It was 30 minutes and interactive: the audience investigated with me. Also on the programme were Mitsuhiro Tanda from Grafana Labs with *gcx入門*, and Toma Suzuki from NTT DATA.
 
 ## The case
 
@@ -15,4 +15,10 @@ The talk is built around [The Defiant Jazz Incident](/projects/defiant-jazz/), a
 
 ## Play along
 
-The game runs as a Grafana Page on Grafana Play. Open [gra.fan/djjp](https://gra.fan/djjp) to play the version used for this meetup, in the room or from home.
+The game runs as a Grafana Page on Grafana Play. Open [gra.fan/djjp](https://gra.fan/djjp) to play the version used for this meetup, from anywhere.
+
+## Slides
+
+The slides are at [gra.fan/djjp](https://gra.fan/djjp). The deck and the playable game are the same link.
+
+![Grafanistas in Japan, and me, at Grafana Meetup Japan #11](/assets/20261207-grafana-meetup-japan-01-group.jpg)
