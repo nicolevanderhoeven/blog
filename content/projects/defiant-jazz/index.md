@@ -41,4 +41,6 @@ The repository keeps the solution in clearly marked files, and the README tells 
 
 ## Try it
 
+The version of the game used at Grafana Meetup Japan #11 in Tokyo, where I gave the talk *Debugging a Murder: Live Observability with Grafana Assistant*, is on Grafana Play at [gra.fan/djjp](https://gra.fan/djjp). The [event page](https://grafana-meetup-japan.connpass.com/event/413491/) has the details.
+
 The [repository](https://github.com/nicolevanderhoeven/defiantjazz) has everything: the case brief, the telemetry, the loader, and both versions of the game.
