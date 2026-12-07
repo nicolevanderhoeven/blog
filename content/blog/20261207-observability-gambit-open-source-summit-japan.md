@@ -7,6 +7,8 @@ tags: ["observability", "opentelemetry", "ai", "chess", "open source summit", "s
 
 Today I gave my talk **The Observability Gambit: Can Traces Predict When an LLM Blunders?** at Open Source Summit Japan in Tokyo. It was in the Main Hall, from 15:40 to 16:20 JST, and I gave it together with my mentee and co-presenter [Sonal Gaud](https://github.com/sonalgaud12).
 
+![Nicole van der Hoeven and Sonal Gaud at the Open Source Summit Japan lectern, with The Observability Gambit title slide on the big screen](/assets/20261207-oss-japan-01-stage.jpg)
+
 ## The project
 
 The Observability Gambit asks one question: can OpenTelemetry traces predict when an LLM blunders? An LLM agent plays chess against Stockfish, and every move it makes is a trace, instrumented with the OpenTelemetry `gen_ai.*` semantic conventions. A second Stockfish grades each move, which gives us an objective scoreboard that observability rarely has. Then we ask whether the traces saw the blunder coming.
@@ -27,6 +29,8 @@ The pooled out-of-fold AUC for predicting a blunder:
 | + reasoning tokens | 0.805 |
 
 So, what predicts a blunder best? All three together: context, evaluation, telemetry.
+
+![Nicole van der Hoeven and Sonal Gaud smiling at the Open Source Summit Japan lectern](/assets/20261207-oss-japan-02-speakers.jpg)
 
 ## Links
 

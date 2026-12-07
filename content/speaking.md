@@ -10,9 +10,7 @@ Below is a list of places I've spoken at, including conferences, events, and pod
 
 ## Upcoming
 
-07/12   **[Open Source Summit Japan 2026](https://events.linuxfoundation.org/open-source-summit-japan/program/schedule/)**: (Tokyo, Japan) _[The Observability Gambit: Can Traces Predict When an LLM Blunders?](https://sched.co/2YNOs)_ — joint talk with [Sonal Gaud](https://sched.co/2YNOs) (Accenture) (English).
-
-07/12   **[Grafana Meetup Japan #11](https://grafana-meetup-japan.connpass.com/event/413491/)**: (Tokyo, Japan) _Debugging a Murder: Live Observability with Grafana Assistant_ (English).
+No more talks are planned for the rest of 2026.
 
 ## 2026
 
@@ -29,6 +27,10 @@ Below is a list of places I've spoken at, including conferences, events, and pod
 08/10   **[HUSTEF 2026](https://hustef.com/)**: (Budapest, Hungary) _[Roundtable: How We Really Use AI in Testing](/blog/20261008-ai-testing-roundtable-hustef/)_ (panel) (English).
 
 27/11   **[Cursor Meetup Corrientes](https://luma.com/spacexai-wp9v)**: (Corrientes, Argentina, virtual) _[El caso Defiant Jazz: un murder mystery para detectives con IA](/blog/20261127-cursor-meetup-corrientes-defiant-jazz/)_ (Spanish).
+
+07/12   **[Open Source Summit Japan 2026](https://events.linuxfoundation.org/open-source-summit-japan/program/schedule/)**: (Tokyo, Japan) _[The Observability Gambit: Can Traces Predict When an LLM Blunders?](/blog/20261207-observability-gambit-open-source-summit-japan/)_ — joint talk with [Sonal Gaud](https://sched.co/2YNOs) (Accenture) (English).
+
+07/12   **[Grafana Meetup Japan #11](https://grafana-meetup-japan.connpass.com/event/413491/)**: (Tokyo, Japan) _[Debugging a Murder: Live Observability with Grafana Assistant](/blog/20261207-grafana-meetup-japan-11-defiant-jazz/)_ (English).
 
 ## 2025
 
