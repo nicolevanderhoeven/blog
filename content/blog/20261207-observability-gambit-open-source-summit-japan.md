@@ -1,6 +1,6 @@
 ---
 title: "The Observability Gambit at Open Source Summit Japan"
-date: 2026-12-07T06:40:00+00:00
+date: 2026-12-07T00:00:00+00:00
 draft: false
 tags: ["observability", "opentelemetry", "ai", "chess", "open source summit", "speaking", "tokyo"]
 ---
