@@ -3,7 +3,11 @@ title: "The Observability Gambit"
 date: 2026-11-01
 weight: 90
 summary: "Can OpenTelemetry traces predict when an LLM blunders? An LLM agent plays chess against Stockfish, and every move is a trace. A joint project with Sonal Gaud."
+image: /assets/projects/observability-gambit-board.webp
 repo: https://github.com/sonalgaud12/Observability-Gambit
+talks:
+  - title: "The Observability Gambit: Can Traces Predict When an LLM Blunders? (Open Source Summit Japan 2026)"
+    url: /blog/20261207-observability-gambit-open-source-summit-japan/
 tags: ["observability", "opentelemetry", "ai", "chess", "go"]
 tech_stack:
   - "Go"
@@ -37,6 +41,23 @@ Anyone curious about observing LLM agents, the OpenTelemetry GenAI conventions, 
 
 Everything is written in Go and runs locally with Docker.
 
+## Data
+
+The games and their grades are public, under CC BY 4.0:
+
+- [observability-gambit](https://huggingface.co/datasets/nicolevdh/observability-gambit) on Hugging Face: 2,200 games, 78,744 agent moves and 22,272 positions.
+- [kaggle-game-arena-chess-graded](https://huggingface.co/datasets/nicolevdh/kaggle-game-arena-chess-graded) on Hugging Face: Kaggle Game Arena chess moves graded with Stockfish, 946,931 moves and 631,813 positions.
+- [gambit-data](https://github.com/nicolevanderhoeven/gambit-data) on GitHub: the raw recordings.
+
+## The talk
+
+Sonal and I presented the project at Open Source Summit Japan 2026 in Tokyo. The [slides](https://gra.fan/gambitslides) are on Grafana Play, and there's a [write-up](/blog/20261207-observability-gambit-open-source-summit-japan/).
+
 ## Links
 
 - [Source code on GitHub](https://github.com/sonalgaud12/Observability-Gambit)
+- [Play and explore the game](https://gambit.gra.fan)
+- [Slides on Grafana Play](https://gra.fan/gambitslides)
+- [Dataset: observability-gambit](https://huggingface.co/datasets/nicolevdh/observability-gambit)
+- [Dataset: kaggle-game-arena-chess-graded](https://huggingface.co/datasets/nicolevdh/kaggle-game-arena-chess-graded)
+- [Raw recordings: gambit-data](https://github.com/nicolevanderhoeven/gambit-data)
