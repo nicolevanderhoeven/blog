@@ -4,7 +4,7 @@ Hugo site, built with `hugo --minify` (Hugo 0.169.0 extended) and deployed by `.
 
 ## Theme
 
-The site uses its own theme, `themes/red-thread` ("The Red Thread"): an indie-magazine layout with light and dark colour schemes (the visitor's system setting until they pick one with the toggle in the top strip; the choice is saved in the browser, and `?theme=light` or `?theme=dark` forces one). There is no Node toolchain: CSS and JS go through Hugo Pipes (`themes/red-thread/assets/`), and the fonts (Fraunces, Atkinson Hyperlegible Next, Bricolage Grotesque, JetBrains Mono) are self-hosted Latin subsets in `themes/red-thread/static/fonts/`, with their SIL Open Font Licences in `LICENSES.txt` there.
+The site uses its own theme, `themes/red-thread` ("The Red Thread"): an indie-magazine layout with light and dark colour schemes (the visitor's system setting until they pick one with the toggle in the top strip; the choice is saved in the browser, and `?theme=light` or `?theme=dark` forces one). There is no Node toolchain: CSS and JS go through Hugo Pipes (`themes/red-thread/assets/`), and the fonts (Young Serif, Atkinson Hyperlegible Next, JetBrains Mono) are self-hosted Latin subsets in `themes/red-thread/static/fonts/`, with their SIL Open Font Licences in `LICENSES.txt` there.
 
 Things the theme does for you, without front matter:
 
