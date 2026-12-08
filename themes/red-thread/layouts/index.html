@@ -42,8 +42,8 @@
   </aside>
 </section>
 
-<section class="in issue" aria-labelledby="also">
-  <h2 class="sec" id="also">Also in this issue</h2>
+<section class="in issue" aria-labelledby="fresh">
+  <h2 class="sec" id="fresh">Fresh off the press</h2>
   <ol class="entries">
     {{ $n := 0 }}
     {{ range $posts }}{{ if and (lt $n 6) (ne . $cover) }}{{ partial "entry.html" (dict "page" . "class" "entry") }}{{ $n = add $n 1 }}{{ end }}{{ end }}
