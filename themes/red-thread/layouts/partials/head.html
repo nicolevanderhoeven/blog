@@ -46,7 +46,7 @@
   <meta name="theme-color" content="#151112" media="(prefers-color-scheme: dark)">
   {{- /* Colour scheme before first paint: ?theme= wins, then the saved choice, else the system setting (CSS). */}}
   <script>(function(){try{var q=new URLSearchParams(location.search).get("theme"),s=localStorage.getItem("theme"),t=q==="light"||q==="dark"?q:s==="light"||s==="dark"?s:null;if(t)document.documentElement.dataset.theme=t}catch(e){}})()</script>
-  <link rel="preload" href="{{ "fonts/newsreader-roman.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ "fonts/atkinson-roman.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ "fonts/fraunces-italic.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{ $css := slice (resources.Get "css/main.css") (resources.Get "css/chroma.css") | resources.Concat "css/site.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">

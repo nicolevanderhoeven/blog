@@ -10,8 +10,8 @@
 
 @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600 900; font-display: swap; src: url("/fonts/fraunces-roman.woff2") format("woff2"); }
 @font-face { font-family: "Fraunces"; font-style: italic; font-weight: 500 900; font-display: swap; src: url("/fonts/fraunces-italic.woff2") format("woff2"); }
-@font-face { font-family: "Newsreader"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/newsreader-roman.woff2") format("woff2"); }
-@font-face { font-family: "Newsreader"; font-style: italic; font-weight: 400 600; font-display: swap; src: url("/fonts/newsreader-italic.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/atkinson-roman.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("/fonts/atkinson-italic.woff2") format("woff2"); }
 @font-face { font-family: "Bricolage Grotesque"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/fonts/bricolage.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); }
 
@@ -20,7 +20,7 @@
   --red: #c8102e; --on-red: #fff; --pink: #f6d5cf;
   --code-bg: #121316; --code-ink: #e6e7e8; --code-line: #34373d; --code-accent: #ec2127; --code-muted: #9aa0a8;
   --display: "Fraunces", Georgia, serif;
-  --text: "Newsreader", Georgia, serif;
+  --text: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --ui: "Bricolage Grotesque", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --top-h: 44px;
