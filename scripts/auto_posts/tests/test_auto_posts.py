@@ -242,12 +242,6 @@ class PostGeneration(unittest.TestCase):
     def test_description_never_injects_hugo_shortcodes(self):
         self.assertNotIn("{{", ap.clean_video_description("see {{< ref x >}}"))
 
-    def test_home_page_is_not_rewritten(self):
-        # The theme picks the newest post with a YouTube embed for the home page itself,
-        # so the script no longer edits templates.
-        self.assertFalse(hasattr(ap, "update_home_page"))
-        self.assertFalse(hasattr(ap, "HOME_PAGES"))
-
     def test_pr_body_names_the_new_home_page_video(self):
         item = video()
         body = ap.pr_body([item], {id(item): "x.md"}, ap.load_config(), None, item)

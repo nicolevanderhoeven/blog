@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse -}}
 {{- /* Cover story: the newest long-form piece of writing (not a video, stream or talk). */ -}}
+{{- /* The 400-word floor keeps short "Originally posted here" stubs from becoming the cover story. */ -}}
 {{- $cover := false -}}
 {{- range $posts }}{{ if not $cover }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if and (eq $k.kind "post") (ge .WordCount 400) }}{{ $cover = . }}{{ end }}{{ end }}{{ end -}}
 {{- /* On screen: the newest post that embeds a YouTube video (so new video posts update it). */ -}}
