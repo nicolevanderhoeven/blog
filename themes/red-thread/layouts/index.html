@@ -18,6 +18,7 @@
     <p class="kick"><span class="k-post">Cover story</span> · Writing · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
     <h2 class="cover-h"><a href="{{ .RelPermalink }}">{{ $title }}</a></h2>
     <p class="cover-deck">{{ with $sub }}{{ . }}: {{ end }}{{ with $p.deck }}{{ . }}{{ else }}{{ partialCached "summary.html" $c $c.RelPermalink }}{{ end }}</p>
+    <p class="read-more"><a href="{{ .RelPermalink }}">Read more<span class="vh">: {{ .Title }}</span> <span aria-hidden="true">→</span></a></p>
     {{ with $img.src }}<figure><a href="{{ $c.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" decoding="async"></a>{{ with $img.alt }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
   </article>
   {{ end }}
@@ -27,7 +28,7 @@
       <figcaption>{{ site.Title }}, {{ site.Params.role }}</figcaption></figure>
     {{ end }}
     <h2 class="label" id="from-the-editor">From the editor</h2>
-    <p class="drop">{{ site.Params.description }}</p>
+    <p class="editor-note">{{ site.Params.description }}</p>
     <div class="ad">
       <p class="ad-k">Newsletter</p>
       <p class="ad-t"><a href="https://tip.nicolevanderhoeven.com">Thinking in Public</a></p>

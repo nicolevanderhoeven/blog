@@ -10,9 +10,8 @@
   </nav>
 </div>
 <details class="toc-box" data-outline-box data-pagefind-ignore>
-  <summary><span class="tb-k">{{ $label }}</span><span class="tb-cur" data-outline-current>Introduction</span><span class="tb-n" data-outline-count></span></summary>
+  <summary><span class="tb-k">{{ $label }}</span><span class="tb-cur" data-outline-current>Introduction</span><span class="tb-n" data-outline-count></span><span class="tb-bar" data-outline-progress aria-hidden="true"><i></i></span></summary>
   <nav aria-label="{{ $label }} (compact)" data-outline>
     {{ partial "outline-list.html" $items }}
   </nav>
-  <div class="tb-bar" data-outline-progress aria-hidden="true"><i></i></div>
 </details>
