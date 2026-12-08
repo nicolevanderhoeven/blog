@@ -351,15 +351,15 @@ figcaption { font: 400 .85rem/1.4 var(--ui); color: var(--muted); margin-top: .5
   .post-grid .prose { justify-self: center; }
   .toc-col { display: none; }
   .toc-box { display: block; position: sticky; top: calc(var(--top-h) - 1px); z-index: 30; background: var(--paper); border-bottom: 1px solid var(--paper2); margin: -1rem -1.5rem 1.5rem; padding: 0 1.5rem; }
-  .toc-box summary { list-style: none; display: flex; align-items: baseline; gap: .7rem; padding: .65rem 0; cursor: pointer; max-width: 68ch; margin: 0 auto; }
+  .toc-box summary { list-style: none; display: flex; align-items: baseline; gap: .7rem; padding: .6rem 0 .95rem; cursor: pointer; max-width: 68ch; margin: 0 auto; }
   .toc-box summary::-webkit-details-marker { display: none; }
   .toc-box summary::after { content: "+"; margin-left: auto; font: 400 1.4rem/1 var(--ui); color: var(--red); }
   .toc-box[open] summary::after { content: "–"; }
   .tb-k { font: 600 .68rem var(--ui); text-transform: uppercase; letter-spacing: .14em; color: var(--red); flex: none; }
   .tb-cur { font: italic 500 1rem var(--display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   .tb-n { font: 500 .75rem var(--ui); color: var(--muted); flex: none; }
-  .toc-box nav { padding-bottom: .8rem; max-height: 60vh; overflow: auto; max-width: 68ch; margin: 0 auto; }
-  .tb-bar { position: absolute; left: 0; right: 0; bottom: -6px; height: 12px; pointer-events: none; }
+  .toc-box nav { padding-bottom: 1.2rem; max-height: 60vh; overflow: auto; max-width: 68ch; margin: 0 auto; }
+  .tb-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; pointer-events: none; }
   .tb-bar i { display: block; height: 12px; width: calc(var(--p, 0) * 100%); background: var(--red); -webkit-mask: var(--thread-h-bold) repeat-x left center / 60px 12px; mask: var(--thread-h-bold) repeat-x left center / 60px 12px; transition: width .25s ease-out; }
   .fig, .terminal-embed { margin-left: 0; margin-right: 0; }
   .fig figcaption { padding: 0; }
