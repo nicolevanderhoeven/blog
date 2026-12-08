@@ -224,7 +224,7 @@ figcaption { font: 400 .85rem/1.4 var(--ui); color: var(--muted); margin-top: .5
 .page-number { color: var(--muted); }
 .terms { list-style: none; margin: 1rem 0 0; padding: 0; columns: 4 220px; column-gap: 2rem; }
 .terms li { break-inside: avoid; border-bottom: 1px solid var(--paper2); }
-.terms a { display: flex; justify-content: space-between; gap: 1rem; padding: .35rem 0; text-decoration: none; font-size: 1.05rem; }
+.terms a { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .35rem 0; text-decoration: none; font-size: 1.05rem; }
 .terms .count { font: 600 .8rem var(--ui); color: var(--red); }
 
 /* ---------- post ---------- */
@@ -284,7 +284,8 @@ figcaption { font: 400 .85rem/1.4 var(--ui); color: var(--muted); margin-top: .5
 .pull, .prose blockquote.pull { margin: 2.2rem 0 2.2rem -2rem; padding: 0 0 0 1.6rem; border-left: 4px solid var(--red); font-style: normal; }
 .pull p { font: italic 600 2rem/1.2 var(--display); font-variation-settings: "WONK" 1; margin: 0; }
 .fig { margin: 2.4rem -3rem; }
-.fig img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--rule); }
+.fig img { display: block; width: auto; max-width: 100%; max-height: 85vh; height: auto; margin: 0 auto; border: 1px solid var(--rule); }
+.fig figcaption { text-align: left; }
 .fig figcaption { padding: 0 3rem; }
 .fig-n { counter-increment: fig; font-weight: 800; color: var(--red); text-transform: uppercase; letter-spacing: .1em; margin-right: .3rem; }
 .fig-n::before { content: "Fig. " counter(fig); }
@@ -364,9 +365,10 @@ figcaption { font: 400 .85rem/1.4 var(--ui); color: var(--muted); margin-top: .5
   .letter { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 1.5rem; }
   .entries { grid-template-columns: minmax(0, 1fr); }
   .entry, .entry:nth-child(3n+2), .entry:nth-child(3n) { padding-left: 0; border-left: 0; }
-  .proj > li, .proj-full > li { grid-template-columns: 3.5rem minmax(0, 1fr); }
+  .proj > li, .proj-full > li { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .no { font-size: 1.25rem; }
   .proj img, .proj .noimg { display: none; }
-  .proj-full .proj-img { grid-column: 2; }
+  .proj-full .proj-img { order: -1; margin: .4rem 0 .6rem; }
   .proj-full .proj-img img { display: block; width: 100%; }
   .shelf { grid-template-columns: minmax(0, 1fr); }
   .year { grid-template-columns: minmax(0, 1fr); gap: .5rem; }

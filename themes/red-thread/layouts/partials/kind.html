@@ -1,5 +1,5 @@
 {{- /* What kind of entry a post is, from its tags and embeds: returns (dict "kind" "label" "show" "youtube").
-     kind is one of: post (Writing), video, live (Livestream), talk, short. Used for labels and the blog filters. */ -}}
+     kind is one of: post (Writing), video, live (Livestream), talk, short, project. Used for labels and the blog filters. */ -}}
 {{- $tags := slice -}}
 {{- range .Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end -}}
 {{- $ytid := "" -}}
@@ -17,7 +17,8 @@
 {{- $show := "" -}}
 {{- range $tags }}{{ if and (not $show) (index $shows .) }}{{ $show = index $shows . }}{{ end }}{{ end -}}
 {{- $kind := "post" }}{{ $label := "Writing" -}}
-{{- if or (in $tags "livestream") (in $tags "live") $show }}{{ $kind = "live" }}{{ $label = "Livestream" -}}
+{{- if eq .Section "projects" }}{{ $kind = "project" }}{{ $label = "Project" -}}
+{{- else if or (in $tags "livestream") (in $tags "live") $show }}{{ $kind = "live" }}{{ $label = "Livestream" -}}
 {{- else if in $tags "podcast" }}{{ $kind = "talk" }}{{ $label = "Podcast" -}}
 {{- else if or (in $tags "presentation") (in $tags "panel") (in $tags "roundtable") (in $tags "speaking") (in $tags "talk") (in $tags "keynote") }}{{ $kind = "talk" }}{{ $label = "Talk" -}}
 {{- else if in $tags "short" }}{{ $kind = "short" }}{{ $label = "Short" -}}
