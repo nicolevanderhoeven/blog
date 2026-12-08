@@ -450,6 +450,6 @@ BIANCA: Thanks a lot for invitation. I I really enjoyed talking to you and thank
 
 NICOLE: Yeah, absolutely. I'm game, just tell me when and where. 
 
-For everybody else, thank you for sticking around. Later this Friday, [I'm having another livestream](https://youtube.com/live/8IyaSGI8X8Q). This time, we're going to be talking about something less serious than the topic of today's discussion 'cause we're talking about all play, we are talking about role playing games. And I am going to be with my friend and dungeon master, [Andy Polaine](https://polaine.com). We're going be comparing how he takes notes and how I take notes on the same sessions, on the same campaign. So that should be interesting as well. Thank you, everyone for joining us and I'll see you on Friday. Bye.
+For everybody else, thank you for sticking around. Later this Friday, [I'm having another livestream](https://youtube.com/live/8IyaSGI8X8Q). This time, we're going to be talking about something less serious than the topic of today's discussion 'cause we're talking about all play, we are talking about role playing games. Thank you, everyone for joining us and I'll see you on Friday. Bye.
 
 BIANCA: Bye-Bye.

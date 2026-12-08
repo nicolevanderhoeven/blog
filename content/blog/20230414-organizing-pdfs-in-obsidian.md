@@ -24,7 +24,6 @@ There are many tools for organizing PDFs in Obsidian, but which one is the best?
 
 ### Thanks
 Thanks to the following people for their input and help in experimenting:
-- [Andy Polaine](https://polaine.com)
 - [Leah Fergusson](https://leahferguson.com/)
 - @argentum#3920 on Discord
 - The lovely folks on [my Patreon Discord server](https://patreon.com/nicolevdh)

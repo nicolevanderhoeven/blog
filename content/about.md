@@ -40,7 +40,7 @@ In a perfect world, I would have the time to answer everyone. Unfortunately, I d
 
 - Sign up for [my Patreon](https://patreon.com/nicolevdh). I prioritize questions asked there.
 - Join [my Discord server](https://nicole.to/discord). I'm on Discord every day, and I find it more manageable than email.
-- Send me a message on [Mastodon](https://pkm.social/@nicole). I'm particularly active on the server I own with my friend [Andy Polaine](https://polaine.com), [pkm.social](https://pkm.social).
+- Send me a message on [Mastodon](https://pkm.social/@nicole). I'm particularly active on [pkm.social](https://pkm.social), the Mastodon server I own and manage on my own.
 - Comment on [my recent videos](https://www.youtube.com/@nicolevdh). I try to respond to most, if not all comments, in the first few hours of a video being posted.
 - If you have a business inquiry, [email me](mailto:nicole@nicolevanderhoeven.com). If you have a personal question, though, this is the worst way to contact me.
 

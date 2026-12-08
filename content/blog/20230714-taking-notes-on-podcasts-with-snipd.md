@@ -14,6 +14,5 @@ In this video, I show you my favorite method for taking notes on podcasts with S
 - @CalNewportMedia - Deep Questions - [The Failure of Cybernetic Productivity](https://www.youtube.com/watch?v=Udzf5F1GPME)
 - @CalNewportMedia - Deep Questions - [Decoding Overhead](https://www.youtube.com/watch?v=EoWlWIUJyPQ)
 - @masteringdungeons - [Mike Shea on Organized Play vs Home Games](https://www.youtube.com/watch?v=hFsCanZZ-gU)
-- The Informed Life - [Andy Polaine on Service Design](https://theinformed.life/2020/06/21/episode-38-andy-polaine/)
 
 {{< youtube ierImyE5pgU >}}
