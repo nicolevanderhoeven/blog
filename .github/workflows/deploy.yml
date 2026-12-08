@@ -41,6 +41,10 @@ jobs:
       - name: Build site
         run: hugo --minify
 
+      - name: Build search index (Pagefind)
+        # Static full-text index under public/pagefind/, used by the blog's search box.
+        run: npx -y pagefind@1.6.0 --site public
+
       - name: Restore CNAME for custom domain
         # Hugo clobbers public/ on every build. The CNAME file lives in the
         # output repo (not the source), so we have to re-create it here.

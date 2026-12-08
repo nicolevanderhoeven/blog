@@ -1,0 +1,12 @@
+{{- /* One archive entry. Context: (dict "page" $p "class" "row|entry" "level" 2|3). */ -}}
+{{- $p := .page -}}
+{{- $k := partialCached "kind.html" $p $p.RelPermalink -}}
+{{- $h := printf "h%d" (.level | default 3) -}}
+<li class="{{ .class | default "row" }}" data-kind="{{ $k.kind }}">
+  <a href="{{ $p.RelPermalink }}">
+    <p class="kick"><span class="k-{{ $k.kind }}">{{ $k.label }}</span>{{ with $k.show }} · {{ . }}{{ end }}</p>
+    {{ printf "<%s class=\"entry-title\">" $h | safeHTML }}{{ $p.Title | default "Untitled" }}{{ printf "</%s>" $h | safeHTML }}
+    {{ with partialCached "summary.html" $p $p.RelPermalink }}<p class="sum">{{ . }}</p>{{ end }}
+    <p class="date"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 January 2006" }}</time></p>
+  </a>
+</li>

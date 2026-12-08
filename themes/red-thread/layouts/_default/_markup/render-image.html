@@ -1,0 +1,17 @@
+{{- /* Images. A standalone image (its own paragraph) becomes a figure; the italic line that
+     follows it in the Markdown becomes its "Fig. N" caption (see partials/prose.html). */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- $dims := "" -}}
+{{- if and (hasPrefix .Destination "/") (not (strings.Contains .Destination "//")) -}}
+  {{- $file := printf "content%s" .Destination -}}
+  {{- if not (fileExists $file) }}{{ $file = printf "static%s" .Destination }}{{ end -}}
+  {{- if and (fileExists $file) (in (slice ".png" ".jpg" ".jpeg" ".gif" ".webp") (lower (path.Ext $file))) -}}
+    {{- with try (imageConfig $file) }}{{ with .Value }}{{ $dims = printf ` width="%d" height="%d"` .Width .Height }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $img := printf `<img src="%s" alt="%s"%s%s loading="lazy" decoding="async">` $src (.PlainText | htmlEscape) (cond (ne .Title "") (printf ` title="%s"` (.Title | htmlEscape)) "") $dims -}}
+{{- if .IsBlock -}}
+<figure class="fig">{{ $img | safeHTML }}{{ with .Title }}<figcaption><span class="fig-n"></span> {{ . }}</figcaption>{{ end }}</figure>
+{{- else -}}
+{{ $img | safeHTML }}
+{{- end -}}

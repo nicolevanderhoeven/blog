@@ -1,0 +1,7 @@
+<!-- rawhtml -->
+{{- $inner := .Inner -}}
+{{- if strings.Contains $inner `src="/minimystery/` -}}
+<div class="terminal-embed">{{ $inner | safeHTML }}</div>
+{{- else -}}
+{{ $inner | safeHTML }}
+{{- end -}}

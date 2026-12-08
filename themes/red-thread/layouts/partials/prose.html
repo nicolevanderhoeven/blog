@@ -1,0 +1,25 @@
+{{- /* Post-processes a page's rendered content for the magazine layout. Returns
+     (dict "content" HTML "deck" HTML):
+     - an opening italic paragraph becomes the deck under the title (posts only),
+     - an opening <h1> that repeats the page title is dropped (the page header shows it),
+     - the italic paragraph straight after a figure becomes that figure's "Fig. N" caption,
+     - the first plain paragraph of a post gets class "lede". */ -}}
+{{- $c := string .Content -}}
+{{- $deck := "" -}}
+{{- $em := `<p><em>((?:[^<]|<[^/]|</[^e]|</e[^m])*)</em></p>` -}}
+{{- if eq .Section "blog" -}}
+  {{- with findRESubmatch (printf `^\s*%s` $em) $c 1 -}}
+    {{- $m := index . 0 -}}
+    {{- $deck = index $m 1 -}}
+    {{- $c = strings.TrimPrefix (index $m 0) $c -}}
+  {{- end -}}
+{{- end -}}
+{{- with findRESubmatch `^\s*<h1[^>]*>((?:[^<]|<[^/]|</[^h]|</h[^1])*)</h1>` $c 1 -}}
+  {{- $m := index . 0 -}}
+  {{- if eq (lower (plainify (index $m 1))) (lower (plainify $.Title)) }}{{ $c = strings.TrimPrefix (index $m 0) $c }}{{ end -}}
+{{- end -}}
+{{- $c = replaceRE (printf `(<figure class="fig"><img [^>]*>)</figure>\s*%s` $em) `$1<figcaption><span class="fig-n"></span> $2</figcaption></figure>` $c -}}
+{{- /* The lede (drop cap on long posts): the first paragraph that starts with plain text,
+     so notes like an italic "Originally posted here" or an image line are skipped. */ -}}
+{{- if eq .Section "blog" }}{{ $c = replaceRE `<p>([^<\s])` `<p class="lede">$1` $c 1 }}{{ end -}}
+{{- return (dict "content" ($c | safeHTML) "deck" ($deck | safeHTML)) -}}

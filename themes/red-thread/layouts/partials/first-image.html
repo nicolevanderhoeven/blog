@@ -1,0 +1,10 @@
+{{- /* The page's own picture for cards: front matter image(s), else the first Markdown image in the body. */ -}}
+{{- $img := dict -}}
+{{- with .Params.image }}{{ $img = dict "src" . "alt" "" }}
+{{- else with .Params.images }}{{ $img = dict "src" (index . 0) "alt" "" }}
+{{- else -}}
+  {{- with findRESubmatch `!\[([^\]]*)\]\((/assets/[^\s)]+\.(?:png|jpe?g|webp|gif))` .RawContent 1 -}}
+    {{- $m := index . 0 }}{{ $img = dict "src" (index $m 2) "alt" (index $m 1) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $img -}}

@@ -42,9 +42,6 @@ REPO = HERE.parent.parent
 CONFIG_PATH = HERE / "config.json"
 USER_AGENT = "nicolevanderhoeven.com-auto-posts (+https://github.com/nicolevanderhoeven/site-nicolevdh)"
 
-HOME_PAGES = ("layouts/index.html", "themes/cactus/layouts/index.html")
-
-
 # --------------------------------------------------------------------------
 # Data model
 # --------------------------------------------------------------------------
@@ -529,7 +526,14 @@ def pr_body(items: list, files: dict, config: dict, since: Optional[dt.datetime]
             )
         )
     if home_video:
-        lines += ["", "## Home page", "", "Last Video embed now points to [%s](%s)." % (home_video.title, home_video.url)]
+        lines += [
+            "",
+            "## Home page",
+            "",
+            "Once merged, the home page shows [%s](%s) by itself: as the cover story if it is the newest entry "
+            "on the site, otherwise first under On screen (the theme shows the newest post that embeds a "
+            "YouTube video), so no template changes." % (home_video.title, home_video.url),
+        ]
     lines += [
         "",
         "## Sources checked",
@@ -549,25 +553,6 @@ def pr_body(items: list, files: dict, config: dict, since: Optional[dt.datetime]
         "",
     ]
     return "\n".join(lines)
-
-
-def update_home_page(repo: Path, video_id: str) -> list:
-    """Point the Last Video embed at ``video_id``; returns the files changed."""
-    changed = []
-    pattern = re.compile(
-        r'(<section id="videos">.*?youtube\.com/embed/)([A-Za-z0-9_-]{11})',
-        re.S,
-    )
-    for relative in HOME_PAGES:
-        path = repo / relative
-        if not path.exists():
-            continue
-        text = path.read_text(encoding="utf-8")
-        new_text, count = pattern.subn(lambda m: m.group(1) + video_id, text, count=1)
-        if count and new_text != text:
-            path.write_text(new_text, encoding="utf-8")
-            changed.append(relative)
-    return changed
 
 
 # --------------------------------------------------------------------------
@@ -635,9 +620,6 @@ def main(argv: Optional[list] = None) -> int:
     home_ok = newest_video and (site.newest_video is None or newest_video.published >= site.newest_video)
     if not home_ok:
         newest_video = None
-    if newest_video and not args.dry_run:
-        for relative in update_home_page(repo, newest_video.video_id):
-            print("updated %s" % relative)
     if args.output_dir:
         out = Path(args.output_dir)
         (out / "pr-title.txt").write_text(pr_title(new_items))

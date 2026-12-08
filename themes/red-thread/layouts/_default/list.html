@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- /* Sections and tag pages. Page 1 lists everything (so the type filters cover the whole
+     archive); /page/N/ keeps the older paginated URLs working, ten entries at a time. */ -}}
+{{- $pag := .Paginator -}}
+{{- $isBlog := eq .Section "blog" -}}
+{{- $isTerm := eq .Kind "term" -}}
+<div class="in">
+  <header class="arch-head">
+    {{ if $isBlog }}
+    <p class="kick">The archive</p>
+    <h1>Everything I've made, <em>here and elsewhere</em></h1>
+    <p class="arch-deck">A chronological log of work I've published: articles, videos, conference talks, livestreams and podcasts. {{ len .RegularPages }} entries since {{ (index .RegularPages.ByDate 0).Date.Year }}.</p>
+    {{ else if $isTerm }}
+    <p class="kick"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></p>
+    <h1><em>#</em>{{ .Title }}</h1>
+    <p class="arch-deck">{{ len .RegularPages }} {{ if eq (len .RegularPages) 1 }}entry{{ else }}entries{{ end }} filed under “{{ .Title }}”.</p>
+    {{ else }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="arch-deck prose">{{ . }}</div>{{ end }}
+    {{ end }}
+    {{ if and $isBlog (eq $pag.PageNumber 1) }}{{ partial "search.html" . }}{{ end }}
+  </header>
+  {{ if eq $pag.PageNumber 1 }}
+    {{ partial "archive.html" (dict "page" . "pages" .RegularPages.ByDate.Reverse "lead" $isBlog "filters" (gt (len .RegularPages) 6)) }}
+  {{ else }}
+    <p class="arch-deck">Page {{ $pag.PageNumber }} of {{ $pag.TotalPages }}. <a href="{{ .RelPermalink }}">See the whole list on one page</a>.</p>
+    {{ partial "archive.html" (dict "page" . "pages" $pag.Pages "lead" false "filters" false) }}
+    {{ partial "pagination.html" . }}
+  {{ end }}
+</div>
+{{ end }}

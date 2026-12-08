@@ -21,6 +21,8 @@ Motive is what separates murder from an accident. I'll confess up front: my prim
 
 AI agents are getting very good at sounding right. They're fast, tireless and confident, and they'll happily give you an answer whether or not they have the evidence for it. Can you imagine what it would be like to have an AI agent alone investigating a murder?
 
+{{< pullquote >}}The agent has the telemetry. You have the judgment. Neither of you solves it alone.{{< /pullquote >}}
+
 I don't think the answer is to stop using them. I think it's to keep a human in the room who asks, "How do you know?"
 
 So I built a murder mystery where that question decides the case. The agent has the telemetry. You have the judgment. Neither of you solves it alone.

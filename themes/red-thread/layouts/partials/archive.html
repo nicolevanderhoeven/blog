@@ -1,0 +1,38 @@
+{{- /* An archive of entries grouped by year, with the type filters and the search box.
+     Context: (dict "page" . "pages" $pages "lead" bool "filters" bool). */ -}}
+{{- $pages := .pages -}}
+{{- $lead := .lead -}}
+{{- if .filters }}
+<div class="tabs" role="group" aria-label="Filter by type">
+  {{- range slice (slice "all" "Everything") (slice "post" "Writing") (slice "video" "Video") (slice "live" "Livestreams") (slice "talk" "Talks") (slice "short" "Shorts") }}
+  <button type="button" data-filter="{{ index . 0 }}" aria-pressed="{{ if eq (index . 0) "all" }}true{{ else }}false{{ end }}">{{ index . 1 }}</button>
+  {{- end }}
+  <p class="shown" aria-live="polite"><span data-shown>{{ len $pages }}</span> entries</p>
+</div>
+{{- end }}
+{{- $n := 0 -}}
+{{- range $pages.GroupByDate "2006" }}
+<section class="year" data-group aria-labelledby="y-{{ .Key }}">
+  <h2 class="yr" id="y-{{ .Key }}"><span>{{ .Key }}</span></h2>
+  <ol class="rows">
+    {{- range .Pages }}
+      {{- if and $lead (eq $n 0) }}
+        {{- $k := partialCached "kind.html" . .RelPermalink -}}
+        {{- $img := partialCached "first-image.html" . .RelPermalink -}}
+        {{- if not $img.src }}{{ with $k.youtube }}{{ $img = dict "src" (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" .) "alt" "" }}{{ end }}{{ end }}
+    <li class="lead-entry{{ if not $img.src }} no-img{{ end }}" data-kind="{{ $k.kind }}"><a href="{{ .RelPermalink }}">
+      {{ with $img.src }}<img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"{{ if hasPrefix . "https://i.ytimg.com" }} referrerpolicy="no-referrer"{{ end }}>{{ end }}
+      <div><p class="kick"><span class="k-{{ $k.kind }}">Latest</span> · {{ $k.label }}{{ with $k.show }} · {{ . }}{{ end }}</p>
+      <h3 class="entry-title">{{ .Title }}</h3>
+      {{ with partialCached "summary.html" . .RelPermalink }}<p class="sum">{{ . }}</p>{{ end }}
+      <p class="date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p></div>
+    </a></li>
+      {{- else }}
+        {{- partial "entry.html" (dict "page" . "class" "row") }}
+      {{- end }}
+      {{- $n = add $n 1 }}
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+<p class="no-match" data-no-match hidden>Nothing of that type here.</p>

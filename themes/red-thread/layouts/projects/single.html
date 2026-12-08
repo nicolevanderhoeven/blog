@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{- $p := partial "prose.html" . -}}
+<article class="page project" data-pagefind-body>
+  <header class="post-head in">
+    <p class="kick"><a href="{{ "projects/" | relURL }}">Projects</a></p>
+    <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="deck">{{ . }}</p>{{ end }}
+    {{ partial "project-links.html" . }}
+    <div class="thread" aria-hidden="true"></div>
+    <span data-pagefind-filter="kind:Project"></span>
+  </header>
+  <div class="post-grid in no-outline">
+    <div class="prose">
+      {{ with .Params.image }}<figure class="fig hero"><img src="{{ . | relURL }}" alt="{{ $.Title }}" decoding="async"></figure>{{ end }}
+      {{ $p.content }}
+      <div class="project-meta" data-pagefind-ignore>
+        {{ with .Params.tech_stack }}<h2 class="label">Tech stack</h2><ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        {{ with .Params.talks }}<h2 class="label">Talks</h2><ul>{{ range . }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul>{{ end }}
+        {{ with .Params.tags }}<h2 class="label">Tags</h2><ul class="chips">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        <p><a href="{{ "projects/" | relURL }}">← All projects</a></p>
+      </div>
+    </div>
+  </div>
+</article>
+{{ end }}

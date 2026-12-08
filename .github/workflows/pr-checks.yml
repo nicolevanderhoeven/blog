@@ -39,3 +39,7 @@ jobs:
 
       - name: Build site
         run: hugo --minify
+
+      - name: Build search index (Pagefind)
+        # Static full-text index under public/pagefind/, used by the blog's search box.
+        run: npx -y pagefind@1.6.0 --site public

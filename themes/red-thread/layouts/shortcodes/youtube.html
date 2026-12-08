@@ -1,0 +1,5 @@
+{{- /* Click-to-load YouTube embed (replaces Hugo's built-in shortcode; same arguments):
+     {{< youtube ID >}} or {{< youtube id="ID" title="..." start="30" >}}. */ -}}
+{{- $id := "" }}{{ $title := "" }}{{ $start := "" -}}
+{{- if .IsNamedParams }}{{ $id = .Get "id" }}{{ $title = .Get "title" }}{{ $start = .Get "start" }}{{ else }}{{ $id = .Get 0 }}{{ end -}}
+{{- partial "yt.html" (dict "id" $id "title" ($title | default (printf "Video: %s" .Page.Title)) "start" $start) -}}

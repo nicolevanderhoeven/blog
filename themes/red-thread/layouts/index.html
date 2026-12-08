@@ -1,0 +1,100 @@
+{{ define "main" }}
+{{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse -}}
+{{- /* Cover story: newest thing wins. The newest entry of any kind (writing, video, livestream, talk, short)
+     takes the cover. Writing must have at least 400 words, so short "Originally posted here" stubs never take it;
+     video kinds have no floor. */ -}}
+{{- $cover := false -}}
+{{- range $posts }}{{ if not $cover }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if or (ne $k.kind "post") (ge .WordCount 400) }}{{ $cover = . }}{{ end }}{{ end }}{{ end -}}
+{{- /* On screen: the newest posts that embed a YouTube video, leaving out the cover so nothing shows twice. */ -}}
+{{- $videos := slice -}}
+{{- range $posts }}{{ if and (lt (len $videos) 4) (ne . $cover) }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if $k.youtube }}{{ $videos = $videos | append . }}{{ end }}{{ end }}{{ end -}}
+<section class="cover in">
+  {{ with $cover }}
+  {{- $c := . -}}
+  {{- $p := partial "prose.html" . -}}
+  {{- $img := partialCached "first-image.html" . .RelPermalink -}}
+  {{- $title := .Title }}{{ $sub := "" -}}
+  {{- with findRESubmatch `^(.{12,}?):\s+(.{3,})$` .Title 1 }}{{ $title = index (index . 0) 1 }}{{ $sub = index (index . 0) 2 }}{{ end -}}
+  {{- $k := partialCached "kind.html" . .RelPermalink -}}
+  <article class="cover-story{{ if $k.youtube }} cover-video{{ end }}">
+    <p class="kick"><span class="k-{{ $k.kind }}">Cover story</span> · {{ $k.label }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+    <h2 class="cover-h"><a href="{{ .RelPermalink }}">{{ $title }}</a></h2>
+    <p class="cover-deck">{{ with $sub }}{{ . }}: {{ end }}{{ with $p.deck }}{{ . }}{{ else }}{{ partialCached "summary.html" $c $c.RelPermalink }}{{ end }}</p>
+    {{- if $k.youtube }}
+    {{ partial "yt.html" (dict "id" $k.youtube "title" .Title "eager" true) }}
+    <p class="read-more"><a href="{{ .RelPermalink }}">Watch on the post<span class="vh">: {{ .Title }}</span> <span aria-hidden="true">→</span></a></p>
+    {{- else }}
+    {{ with $img.src }}<figure><a href="{{ $c.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" decoding="async"></a>{{ with $img.alt }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+    <p class="read-more"><a href="{{ .RelPermalink }}">Read more<span class="vh">: {{ .Title }}</span> <span aria-hidden="true">→</span></a></p>
+    {{- end }}
+  </article>
+  {{ end }}
+  <aside class="letter" aria-labelledby="from-the-editor">
+    {{ with site.Params.photo }}
+    <figure class="portrait"><div class="duo"><img src="{{ . | relURL }}" alt="{{ site.Params.photoAlt }}" decoding="async"></div>
+      <figcaption>{{ site.Title }}, {{ site.Params.role }}</figcaption></figure>
+    {{ end }}
+    <h2 class="label" id="from-the-editor">From the editor</h2>
+    <p class="editor-note">{{ site.Params.description }}</p>
+    <div class="ad">
+      <p class="ad-k">Newsletter</p>
+      <p class="ad-t"><a href="https://tip.nicolevanderhoeven.com">Thinking in Public</a></p>
+      <p>A free newsletter about making things in public, and the process and tools I use to do it.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nvdh" method="post" target="popupwindow" onsubmit="window.open('https://tip.nicolevanderhoeven.com', 'popupwindow')" class="embeddable-buttondown-form">
+        <label class="vh" for="bd-email">Email address</label>
+        <input type="email" name="email" id="bd-email" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+  </aside>
+</section>
+
+<section class="in issue" aria-labelledby="fresh">
+  <h2 class="sec" id="fresh">Fresh off the press</h2>
+  <ol class="entries">
+    {{ $n := 0 }}
+    {{ range $posts }}{{ if and (lt $n 6) (ne . $cover) }}{{ partial "entry.html" (dict "page" . "class" "entry") }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+  </ol>
+  <p class="more"><a href="{{ "blog/" | relURL }}">The whole archive →</a></p>
+</section>
+
+<section class="in screen">
+  {{ with $videos }}
+  <div aria-labelledby="on-screen">
+    <h2 class="sec" id="on-screen">On screen</h2>
+    {{ $v := index . 0 }}{{ $k := partialCached "kind.html" $v $v.RelPermalink }}
+    <div id="videos">{{ partial "yt.html" (dict "id" $k.youtube "title" $v.Title) }}</div>
+    <p class="vcap"><span class="k-{{ $k.kind }}">{{ $k.label }}</span> <a href="{{ $v.RelPermalink }}"><strong>{{ $v.Title }}</strong></a></p>
+    {{ with after 1 . }}
+    <ul class="vlist">
+      {{ range . }}{{ $k := partialCached "kind.html" . .RelPermalink }}<li><span class="k-{{ $k.kind }}">{{ $k.label }}</span> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul>
+    {{ end }}
+    <p class="more"><a href="https://www.youtube.com/@nicolevdh">My YouTube channel →</a></p>
+  </div>
+  {{ end }}
+  {{ partial "on-stage.html" . }}
+</section>
+
+{{ with site.GetPage "/projects" }}
+<section class="in" aria-labelledby="built">
+  <h2 class="sec" id="built">Things I've built</h2>
+  <ol class="proj">
+    {{ range $i, $p := first 5 .Pages.ByWeight }}
+    <li>
+      <span class="no" aria-hidden="true">Nº {{ printf "%02d" (add $i 1) }}</span>
+      <div><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}</div>
+      {{ with .Params.image }}<img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"{{ with $p.Params.image_position }} style="object-position: {{ . }}"{{ end }}>{{ else }}<span class="noimg" aria-hidden="true">✶</span>{{ end }}
+    </li>
+    {{ end }}
+  </ol>
+  <p class="more"><a href="{{ .RelPermalink }}">All projects →</a></p>
+</section>
+{{ end }}
+
+<section class="in shelf" aria-label="Elsewhere">
+  <div><p class="ad-k">Course</p><p class="shelf-t"><a href="https://courses.nicolevanderhoeven.com/o4e">Obsidian for Everyone</a></p><p>My beginner course on Obsidian: start using it from scratch.</p></div>
+  <div><p class="ad-k">Book, in progress</p><p class="shelf-t"><a href="https://doingitinpublic.com">Doing It in Public</a></p><p>A book about learning in public, written in public.</p></div>
+  <div><p class="ad-k">Notes</p><p class="shelf-t"><a href="https://notes.nicolevanderhoeven.com">Fork My Brain</a></p><p>Most of my personal notes, published in all their messiness.</p></div>
+</section>
+{{ end }}

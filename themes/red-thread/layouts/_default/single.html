@@ -1,0 +1,16 @@
+{{ define "main" }}
+{{- $p := partial "prose.html" . -}}
+{{- $items := partial "outline-items.html" (partial "h2s.html" .Fragments.Headings) -}}
+{{- $hasOutline := ge (len $items) 3 -}}
+<article class="page" data-pagefind-body>
+  <header class="post-head page-head in">
+    <h1 data-pagefind-meta="title">{{ .Title }}</h1>
+    <div class="thread" aria-hidden="true"></div>
+    <span data-pagefind-filter="kind:Page"></span>
+  </header>
+  <div class="post-grid in{{ if not $hasOutline }} no-outline{{ end }}">
+    {{ if $hasOutline }}{{ partial "outline.html" (dict "items" $items "label" "On this page") }}{{ end }}
+    <div class="prose">{{ $p.content }}</div>
+  </div>
+</article>
+{{ end }}

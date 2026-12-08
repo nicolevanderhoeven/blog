@@ -75,8 +75,6 @@ jobs:
           delete-branch: true
           add-paths: |
             content/blog/*.md
-            layouts/index.html
-            themes/cactus/layouts/index.html
           commit-message: ${{ steps.generate.outputs.title }}
           title: ${{ steps.generate.outputs.title }}
           body-path: ${{ runner.temp }}/auto-posts/pr-body.md

@@ -1,0 +1,9 @@
+{{- /* Full-text search over every post and page (Pagefind; the index is built in the deploy workflow). */ -}}
+<form class="find" id="search" role="search" data-search action="{{ "blog/" | relURL }}">
+  <label for="q">Search everything</label>
+  <div class="find-row">
+    <input id="q" name="q" type="search" autocomplete="off" placeholder="Search posts, videos and talks" data-search-input>
+    <button type="submit">Search</button>
+  </div>
+  <div class="find-out" data-search-results aria-live="polite"></div>
+</form>

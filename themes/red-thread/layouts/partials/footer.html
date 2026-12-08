@@ -1,0 +1,15 @@
+<footer class="colophon">
+  <div class="thread" aria-hidden="true"></div>
+  <div class="in">
+    <p class="colo-name">{{ site.Title }}</p>
+    <ul class="social" aria-label="Elsewhere">
+      {{- range site.Params.social }}
+      <li><a href="{{ .link }}"{{ with .rel }} rel="{{ . }}"{{ end }}>{{ partial "icon.html" .icon }}<span>{{ .name }}</span></a></li>
+      {{- end }}
+      {{- with site.Home.OutputFormats.Get "RSS" }}
+      <li><a href="{{ .RelPermalink }}">{{ partial "icon.html" "rss" }}<span>RSS</span></a></li>
+      {{- end }}
+    </ul>
+    <p class="small">&copy; {{ now.Format "2006" }} {{ site.Copyright | default site.Title }}. Set in Fraunces, Newsreader, Bricolage Grotesque and JetBrains Mono (<a href="{{ "fonts/LICENSES.txt" | relURL }}">SIL Open Font Licence</a>).</p>
+  </div>
+</footer>

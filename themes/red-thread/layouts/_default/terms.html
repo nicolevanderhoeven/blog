@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="in">
+  <header class="arch-head">
+    <p class="kick">The index</p>
+    <h1>{{ .Title }}</h1>
+    <p class="arch-deck">{{ len .Data.Terms }} {{ lower .Title }}, most used first.</p>
+  </header>
+  {{ with .Data.Terms.ByCount }}
+  <ul class="terms">
+    {{ range . }}
+    <li><a href="{{ .Page.RelPermalink }}"><span class="term">{{ .Page.Title }}</span> <span class="count">{{ .Count }}</span></a></li>
+    {{ end }}
+  </ul>
+  {{ else }}
+  <p>Nothing here yet.</p>
+  {{ end }}
+</div>
+{{ end }}

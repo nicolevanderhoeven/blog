@@ -1,0 +1,30 @@
+{{- $here := .RelPermalink -}}
+{{- $posts := where site.RegularPages "Section" "in" site.Params.mainSections -}}
+{{- $since := "" -}}
+{{- with $posts.ByDate }}{{ $since = (index . 0).Date.Year }}{{ end -}}
+<div class="strip">
+  <div class="in">
+    {{ with $since }}<span>Learning in public since {{ . }}</span>{{ end }}
+    <span class="hide-s">Portugal &amp; the Netherlands</span>
+    <a class="strip-search" href="{{ "blog/" | relURL }}#search">Search</a>
+    <button class="theme" type="button" data-theme-toggle>
+      <span class="vh">Colour scheme: </span><span data-theme-label data-dark="Evening edition" data-light="Morning edition">Morning edition</span><span class="vh" data-theme-hint data-dark="(dark). Switch to light." data-light="(light). Switch to dark."></span>
+      <span class="theme-dot" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+<header class="mast">
+  {{ if .IsHome }}<h1 class="mast-h1">{{ end }}<a class="mast-name" href="{{ "" | relURL }}">{{ site.Title }}</a>{{ if .IsHome }}</h1>{{ end }}
+  <div class="thread" aria-hidden="true"></div>
+</header>
+<nav class="mainnav" aria-label="Main" data-sticky-head>
+  <ul>
+    {{- range site.Menus.main }}
+      {{- $url := .URL -}}
+      {{- $current := false -}}
+      {{- if eq $url "/" }}{{ $current = $.IsHome }}
+      {{- else if hasPrefix $url "/" }}{{ $current = hasPrefix $here (printf "%s/" (strings.TrimSuffix "/" $url)) }}{{ end }}
+    <li><a href="{{ if hasPrefix $url "/" }}{{ $url | relURL }}{{ else }}{{ $url }}{{ end }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
