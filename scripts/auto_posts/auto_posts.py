@@ -530,8 +530,9 @@ def pr_body(items: list, files: dict, config: dict, since: Optional[dt.datetime]
             "",
             "## Home page",
             "",
-            "Once merged, the home page's On screen video is [%s](%s): the theme always shows the newest post "
-            "that embeds a YouTube video, so no template changes." % (home_video.title, home_video.url),
+            "Once merged, the home page shows [%s](%s) by itself: as the cover story if it is the newest entry "
+            "on the site, otherwise first under On screen (the theme shows the newest post that embeds a "
+            "YouTube video), so no template changes." % (home_video.title, home_video.url),
         ]
     lines += [
         "",

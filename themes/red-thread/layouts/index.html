@@ -1,12 +1,13 @@
 {{ define "main" }}
 {{- $posts := (where site.RegularPages "Section" "in" site.Params.mainSections).ByDate.Reverse -}}
-{{- /* Cover story: the newest long-form piece of writing (not a video, stream or talk). */ -}}
-{{- /* The 400-word floor keeps short "Originally posted here" stubs from becoming the cover story. */ -}}
+{{- /* Cover story: newest thing wins. The newest entry of any kind (writing, video, livestream, talk, short)
+     takes the cover. Writing must have at least 400 words, so short "Originally posted here" stubs never take it;
+     video kinds have no floor. */ -}}
 {{- $cover := false -}}
-{{- range $posts }}{{ if not $cover }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if and (eq $k.kind "post") (ge .WordCount 400) }}{{ $cover = . }}{{ end }}{{ end }}{{ end -}}
-{{- /* On screen: the newest post that embeds a YouTube video (so new video posts update it). */ -}}
+{{- range $posts }}{{ if not $cover }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if or (ne $k.kind "post") (ge .WordCount 400) }}{{ $cover = . }}{{ end }}{{ end }}{{ end -}}
+{{- /* On screen: the newest posts that embed a YouTube video, leaving out the cover so nothing shows twice. */ -}}
 {{- $videos := slice -}}
-{{- range $posts }}{{ if lt (len $videos) 4 }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if $k.youtube }}{{ $videos = $videos | append . }}{{ end }}{{ end }}{{ end -}}
+{{- range $posts }}{{ if and (lt (len $videos) 4) (ne . $cover) }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if $k.youtube }}{{ $videos = $videos | append . }}{{ end }}{{ end }}{{ end -}}
 <section class="cover in">
   {{ with $cover }}
   {{- $c := . -}}
@@ -14,12 +15,18 @@
   {{- $img := partialCached "first-image.html" . .RelPermalink -}}
   {{- $title := .Title }}{{ $sub := "" -}}
   {{- with findRESubmatch `^(.{12,}?):\s+(.{3,})$` .Title 1 }}{{ $title = index (index . 0) 1 }}{{ $sub = index (index . 0) 2 }}{{ end -}}
-  <article class="cover-story">
-    <p class="kick"><span class="k-post">Cover story</span> · Writing · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+  {{- $k := partialCached "kind.html" . .RelPermalink -}}
+  <article class="cover-story{{ if $k.youtube }} cover-video{{ end }}">
+    <p class="kick"><span class="k-{{ $k.kind }}">Cover story</span> · {{ $k.label }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
     <h2 class="cover-h"><a href="{{ .RelPermalink }}">{{ $title }}</a></h2>
     <p class="cover-deck">{{ with $sub }}{{ . }}: {{ end }}{{ with $p.deck }}{{ . }}{{ else }}{{ partialCached "summary.html" $c $c.RelPermalink }}{{ end }}</p>
-    <p class="read-more"><a href="{{ .RelPermalink }}">Read more<span class="vh">: {{ .Title }}</span> <span aria-hidden="true">→</span></a></p>
+    {{- if $k.youtube }}
+    {{ partial "yt.html" (dict "id" $k.youtube "title" .Title "eager" true) }}
+    <p class="read-more"><a href="{{ .RelPermalink }}">Watch on the post<span class="vh">: {{ .Title }}</span> <span aria-hidden="true">→</span></a></p>
+    {{- else }}
     {{ with $img.src }}<figure><a href="{{ $c.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" decoding="async"></a>{{ with $img.alt }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
+    <p class="read-more"><a href="{{ .RelPermalink }}">Read more<span class="vh">: {{ .Title }}</span> <span aria-hidden="true">→</span></a></p>
+    {{- end }}
   </article>
   {{ end }}
   <aside class="letter" aria-labelledby="from-the-editor">

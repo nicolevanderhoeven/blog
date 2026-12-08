@@ -104,12 +104,13 @@ h1, h2, h3, .cover-h, .deck, .cover-deck { text-wrap: balance; }
 .cover { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 4rem; padding-top: 3.2rem; padding-bottom: 1rem; }
 .cover-h { font: 600 clamp(1.9rem, 3.4vw, 3.2rem)/1.08 var(--display); font-variation-settings: "SOFT" 50, "WONK" 0; letter-spacing: -.015em; margin: .3rem 0 .9rem; }
 .cover-h a { text-decoration: none; }
-.cover-deck { font: italic 400 1.2rem/1.5 var(--text); color: var(--muted); margin: 0 0 .9rem; max-width: 52ch; }
-.read-more { margin: 0 0 1.8rem; font: 600 .82rem var(--ui); text-transform: uppercase; letter-spacing: .12em; }
+.cover-deck { font: italic 400 1.2rem/1.5 var(--text); color: var(--muted); margin: 0 0 1.3rem; max-width: 52ch; }
+.read-more { margin: 1rem 0 1.8rem; font: 600 .82rem var(--ui); text-transform: uppercase; letter-spacing: .12em; }
 .read-more a { color: var(--red); text-decoration: none; }
 .read-more a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .cover-story figure { margin: 0; }
-.cover-story img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--paper2); }
+.cover-story .yt { margin: 0; }
+.cover-story figure:not(.yt) img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--paper2); }
 figcaption { font: 400 .85rem/1.4 var(--ui); color: var(--muted); margin-top: .5rem; }
 .letter { border-left: 1px solid var(--paper2); padding-left: 2.4rem; }
 .portrait { margin: 0; }

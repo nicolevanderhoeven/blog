@@ -1,9 +1,9 @@
-{{- /* Click-to-load YouTube player. Context: (dict "id" "title" "start"). */ -}}
+{{- /* Click-to-load YouTube player. Context: (dict "id" "title" "start" "eager"); "eager" loads the thumbnail at once (above the fold). */ -}}
 {{- $title := .title | default "YouTube video" -}}
 {{- with .id -}}
 <figure class="yt" data-pagefind-ignore>
-  <a class="yt-play" href="https://www.youtube.com/watch?v={{ . }}{{ with $.start }}&amp;t={{ . }}s{{ end }}" data-yt="{{ . }}"{{ with $.start }} data-yt-start="{{ . }}"{{ end }} data-yt-title="{{ $title }}">
-    <img src="https://i.ytimg.com/vi/{{ . }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+  <a class="yt-play" aria-label="Play video: {{ $title }} (loads YouTube)" href="https://www.youtube.com/watch?v={{ . }}{{ with $.start }}&amp;t={{ . }}s{{ end }}" data-yt="{{ . }}"{{ with $.start }} data-yt-start="{{ . }}"{{ end }} data-yt-title="{{ $title }}">
+    <img src="https://i.ytimg.com/vi/{{ . }}/hqdefault.jpg" alt="" width="480" height="360" {{ if $.eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async" referrerpolicy="no-referrer">
     <span class="yt-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
     <span class="yt-label">Play video<span class="vh">: {{ $title }}</span> <span class="yt-note">· loads YouTube</span></span>
   </a>
