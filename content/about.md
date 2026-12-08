@@ -7,7 +7,7 @@ draft: false
 
 Hi! I'm Nicole. I'm a nerd about: personal knowledge management, Obsidian, note-taking, TTRPGs, software performance, load testing, software engineering, site reliability engineering, developer advocacy, reading, writing, videos, YouTube, languages, travelling, flag theory, the queer community, intersectionality, learning in public, and many more.
 
-![Me posing with a camera](/assets/me-with-camera.jpg)
+![Nicole van der Hoeven](/assets/me.jpg)
 
 ## This site
 
