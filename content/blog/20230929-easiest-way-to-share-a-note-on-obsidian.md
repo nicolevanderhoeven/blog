@@ -11,5 +11,4 @@ Obsius Publish is a new Obsidian plugin that lets you share a note on Obsidian f
 ## Resources
 
 - [Support the developer](https://ko-fi.com/jonstodle) of Obsius Publish, Jon G Stødle
-- Thanks to my friend [Andy Polaine](https://polaine.com) for telling me about Obsius Publish
 - [Obsidian for Everyone](https://courses.nicolevanderhoeven.com/o4e)
