@@ -1,10 +1,9 @@
 baseURL = "https://nicolevanderhoeven.com"
 locale = "en-us"
 title = "Nicole van der Hoeven"
-theme = "cactus"
+theme = "red-thread"
 enableRobotsTXT = true
-copyright = "Nicole van der Hoeven" # cactus will use title if copyright is not set
-disqusShortname = "example" # Used when comments is enabled. Cactus will use site title if not set
+copyright = "Nicole van der Hoeven"
 # googleAnalytics = "UA-1234-5"
 
 
@@ -57,60 +56,59 @@ url = "/about"
 weight = 9
 
 [markup]
+  [markup.goldmark.parser]
+    # Standalone images render as <figure> (see render-image.html), not inside <p>.
+    wrapStandAloneImageWithinParagraph = false
+  [markup.highlight]
+    # Token classes instead of inline colours; the theme ships the (Monokai) colours.
+    noClasses = false
   [markup.tableOfContents]
     endLevel = 4
     ordered = false
     startLevel = 2
 
 [params]
-  colortheme = "dark" # dark, light, white, or classic
-  rss = true # generate rss feed. default value is false
-  googleAnalyticsAsync = true # use asynchronous tracking. Synchronous tracking by default
-  showAllPostsArchive = true # default
+  rss = true # advertise the RSS feed in every page's <head>
 
   # Home page settings
   description = "Hi, I'm Nicole van der Hoeven. I'm a Senior Developer Advocate (AI) at Grafana Labs. I've spent my career making software faster as a performance engineer, but I'm also a YouTuber. I write stuff, film and produce videos, speak at conferences, and otherwise just generally learn in public. This site is a home for everything I'm doing on the interwebs. I currently live between two places: Portugal and the Netherlands."
   # Default share image (Open Graph / Twitter card) for pages that do not set their own `images`.
   images = ["images/logo.png"]
-  mainSection = "blog" # your main section
-  showAllPostsOnHomePage = false # default
-  postsOnHomePage = 10 # this option will be ignored if showAllPostsOnHomePage is set to true
-  tagsOverview = false # show tags overview by default.
-  showProjectsList = true # show projects list by default (if projects data file exists).
-  projectsUrl = "https://github.com/gohugoio" # title link for projects list
+  mainSections = ["blog"]
+  # Author photo (home page portrait, post bylines).
+  photo = "/assets/me.jpg"
+  photoAlt = "Nicole van der Hoeven, with bright red wavy hair and cat-eye glasses"
+  role = "Senior Developer Advocate (AI) at Grafana Labs"
 
-  # https://gohugo.io/functions/format/#hugo-date-and-time-templating-reference
-  dateFormat = "2006-Jan-02" # default
-
-  # Post page settings
-  show_updated = false # default
-
-  [params.comments]
-    enabled = false # default
-    engine = "disqus" # more supported engines will be added.
-
-  # the value of name should be an valid font awesome icon name (brands type)
-  # https://fontawesome.com/icons?d=gallery&s=brands
+  # Social links (footer). `icon` is one of: youtube, github, mastodon, patreon, linkedin, rss.
   [[params.social]]
-    name = "youtube"
+    name = "YouTube"
+    icon = "youtube"
     link = "https://www.youtube.com/@nicolevdh"
   [[params.social]]
-    name = "github"
+    name = "GitHub"
+    icon = "github"
     link = "https://github.com/nicolevanderhoeven"
   [[params.social]]
-    name = "mastodon"
+    name = "Mastodon"
+    icon = "mastodon"
     link = "https://pkm.social/@nicole"
+    rel = "me"
   [[params.social]]
-    name = "patreon"
+    name = "Patreon"
+    icon = "patreon"
     link = "https://patreon.com/nicolevdh"
   [[params.social]]
-    name = "linkedin"
+    name = "LinkedIn"
+    icon = "linkedin"
     link = "https://www.linkedin.com/in/nvanderhoeven"
   [[params.social]]
-    name = "youtube"
+    name = "Grafana on YouTube"
+    icon = "youtube"
     link = "https://youtube.com/@grafana"
-[[params.social]]
-    name = "youtube"
+  [[params.social]]
+    name = "Lucky Dippers on YouTube"
+    icon = "youtube"
     link = "https://youtube.com/c/luckydippers"
 
 [related]

@@ -1,0 +1,26 @@
+{{- /* What kind of entry a post is, from its tags and embeds: returns (dict "kind" "label" "show" "youtube").
+     kind is one of: post (Writing), video, live (Livestream), talk, short. Used for labels and the blog filters. */ -}}
+{{- $tags := slice -}}
+{{- range .Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end -}}
+{{- $ytid := "" -}}
+{{- with findRESubmatch `\{\{<\s*youtube\s+(?:id=")?([A-Za-z0-9_-]{6,})` .RawContent 1 }}{{ $ytid = index (index . 0) 1 }}{{ end -}}
+{{- $shows := dict
+  "the context window" "The Context Window"
+  "grafana and friends" "Grafana & Friends"
+  "grafana ai week" "Grafana AI Week"
+  "k6 office hours" "k6 Office Hours"
+  "grafana office hours" "Grafana Office Hours"
+  "loki community call" "Loki Community Call"
+  "grafana otel community call" "OpenTelemetry Community Call"
+  "café con grafana" "Café con Grafana"
+-}}
+{{- $show := "" -}}
+{{- range $tags }}{{ if and (not $show) (index $shows .) }}{{ $show = index $shows . }}{{ end }}{{ end -}}
+{{- $kind := "post" }}{{ $label := "Writing" -}}
+{{- if or (in $tags "livestream") (in $tags "live") $show }}{{ $kind = "live" }}{{ $label = "Livestream" -}}
+{{- else if in $tags "podcast" }}{{ $kind = "talk" }}{{ $label = "Podcast" -}}
+{{- else if or (in $tags "presentation") (in $tags "panel") (in $tags "roundtable") (in $tags "speaking") (in $tags "talk") (in $tags "keynote") }}{{ $kind = "talk" }}{{ $label = "Talk" -}}
+{{- else if in $tags "short" }}{{ $kind = "short" }}{{ $label = "Short" -}}
+{{- else if or $ytid (in $tags "video") }}{{ $kind = "video" }}{{ $label = "Video" -}}
+{{- end -}}
+{{- return (dict "kind" $kind "label" $label "show" $show "youtube" $ytid) -}}

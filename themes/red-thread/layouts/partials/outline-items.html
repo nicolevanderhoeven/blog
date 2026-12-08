@@ -1,0 +1,16 @@
+{{- /* Outline entries with their numerals: "Step N: X" keeps its step number, other headings
+     are numbered in order (or get a dot when the page numbers its steps). Returns a slice of dicts. */ -}}
+{{- $hs := . -}}
+{{- $steps := false -}}
+{{- range $hs }}{{ if findRE `^Step \d+:` .title 1 }}{{ $steps = true }}{{ end }}{{ end -}}
+{{- $out := slice -}}
+{{- range $i, $h := $hs -}}
+  {{- $n := printf "%02d" (add $i 1) }}{{ $t := $h.title -}}
+  {{- with findRESubmatch `^Step (\d+):\s*(.*)$` $h.title 1 -}}
+    {{- $m := index . 0 }}{{ $n = printf "%02d" (int (index $m 1)) }}{{ $t = index $m 2 -}}
+  {{- else -}}
+    {{- if $steps }}{{ $n = "·" }}{{ end -}}
+  {{- end -}}
+  {{- $out = $out | append (dict "id" $h.id "n" $n "t" $t "full" $h.title) -}}
+{{- end -}}
+{{- return $out -}}

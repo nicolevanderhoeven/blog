@@ -1,0 +1,15 @@
+{{ define "main" }}
+<article class="page">
+  <header class="post-head page-head in">
+    <p class="kick">Error 404</p>
+    <h1>Page not found</h1>
+    <p class="deck">Sorry, there is nothing at this address. It may have moved, or the link may be mistyped.</p>
+    <div class="thread" aria-hidden="true"></div>
+  </header>
+  <div class="post-grid in no-outline">
+    <div class="prose">
+      <p>Try the <a href="{{ "blog/" | relURL }}">blog</a> (it has a search box), the <a href="{{ "projects/" | relURL }}">projects</a>, or go back to the <a href="{{ "" | relURL }}">home page</a>.</p>
+    </div>
+  </div>
+</article>
+{{ end }}

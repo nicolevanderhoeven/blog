@@ -1,0 +1,7 @@
+{{- /* All level-2 headings of a page, in order: a slice of (dict "id" "title"). Context: a Fragments heading list. */ -}}
+{{- $out := slice -}}
+{{- range . -}}
+  {{- if and (eq .Level 2) .ID }}{{ $out = $out | append (dict "id" .ID "title" (.Title | plainify | htmlUnescape)) }}{{ end -}}
+  {{- with .Headings }}{{ range partial "h2s.html" . }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

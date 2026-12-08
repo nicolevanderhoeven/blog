@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="in projects">
+  <header class="arch-head">
+    <p class="kick">The workshop</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="arch-deck prose">{{ . }}</div>{{ end }}
+  </header>
+  <ol class="proj proj-full">
+    {{ range $i, $p := .Pages.ByWeight }}
+    <li>
+      <span class="no" aria-hidden="true">Nº {{ printf "%02d" (add $i 1) }}</span>
+      <div>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+        {{ with .Params.tags }}<ul class="chips" aria-label="Tags">{{ range first 4 . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        <ul class="project-links">
+          <li><a class="btn btn-quiet" href="{{ .RelPermalink }}">Details<span class="vh"> about {{ .Title }}</span></a></li>
+          {{ with .Params.live }}<li><a class="btn" href="{{ . }}">{{ $p.Params.live_label | default "Live" }}<span class="vh">: {{ $p.Title }}</span></a></li>{{ end }}
+          {{ with .Params.repo }}<li><a class="btn btn-quiet" href="{{ . }}">Code<span class="vh"> for {{ $p.Title }}</span></a></li>{{ end }}
+        </ul>
+      </div>
+      {{ with .Params.image }}<a class="proj-img" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy" decoding="async"{{ with $p.Params.image_position }} style="object-position: {{ . }}"{{ end }}></a>{{ else }}<span class="noimg" aria-hidden="true">✶</span>{{ end }}
+    </li>
+    {{ end }}
+  </ol>
+</div>
+{{ end }}

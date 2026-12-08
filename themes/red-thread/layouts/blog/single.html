@@ -1,0 +1,48 @@
+{{ define "main" }}
+{{- $k := partialCached "kind.html" . .RelPermalink -}}
+{{- $p := partial "prose.html" . -}}
+{{- $items := partial "outline-items.html" (partial "h2s.html" .Fragments.Headings) -}}
+{{- $hasOutline := ge (len $items) 3 -}}
+{{- $title := .Title -}}{{- $sub := "" -}}
+{{- with findRESubmatch `^(.{12,}?):\s+(.{3,})$` .Title 1 }}{{ $title = index (index . 0) 1 }}{{ $sub = index (index . 0) 2 }}{{ end -}}
+{{- $long := and (eq $k.kind "post") (ge .WordCount 250) -}}
+<article class="post{{ if $long }} is-long{{ end }}" data-pagefind-body>
+  <header class="post-head in">
+    <p class="kick" data-pagefind-ignore><span class="k-{{ $k.kind }}">{{ $k.label }}</span>{{ with $k.show }} · {{ . }}{{ end }}</p>
+    <h1 data-pagefind-meta="title">{{ $title }}{{ with $sub }}<span class="vh">:</span> <span class="subtitle">{{ . }}</span>{{ end }}</h1>
+    {{ with $p.deck }}<p class="deck">{{ . }}</p>{{ end }}
+    <p class="byline" data-pagefind-ignore>
+      {{ with site.Params.photo }}<img src="{{ . | relURL }}" alt="" width="34" height="34">{{ end }}
+      <span>By <strong>{{ site.Title }}</strong></span>
+      <span aria-hidden="true">·</span>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+      {{ if and (eq $k.kind "post") (gt .ReadingTime 1) }}<span aria-hidden="true">·</span><span>{{ .ReadingTime }} min read</span>{{ end }}
+    </p>
+    <div class="thread" aria-hidden="true"></div>
+    <span data-pagefind-filter="kind:{{ $k.label }}"></span>
+  </header>
+  <div class="post-grid in{{ if not $hasOutline }} no-outline{{ end }}">
+    {{ if $hasOutline }}{{ partial "outline.html" (dict "items" $items "label" "In this story") }}{{ end }}
+    <div class="prose">
+      {{ $p.content }}
+      {{ with .Params.tags }}
+      <p class="filed" data-pagefind-ignore>Filed under
+        {{- range $i, $t := . }}{{ if $i }},{{ end }} <a href="{{ "tags/" | relLangURL }}{{ $t | urlize }}/" rel="tag">{{ $t }}</a>{{ end }}.</p>
+      {{ end }}
+    </div>
+  </div>
+</article>
+<aside class="after in" aria-label="More stories" data-pagefind-ignore>
+  {{ $related := site.RegularPages.Related . | first 5 }}
+  {{ with $related }}
+  <h2 class="sec">See also</h2>
+  <ol class="rows">
+    {{ range . }}{{ partial "entry.html" (dict "page" . "class" "row") }}{{ end }}
+  </ol>
+  {{ end }}
+  <nav class="prevnext" aria-label="Older and newer posts">
+    {{ with .NextInSection }}<a class="pn-prev" href="{{ .RelPermalink }}"><span class="kick">Newer</span><span class="pn-t">{{ .Title }}</span></a>{{ end }}
+    {{ with .PrevInSection }}<a class="pn-next" href="{{ .RelPermalink }}"><span class="kick">Older</span><span class="pn-t">{{ .Title }}</span></a>{{ end }}
+  </nav>
+</aside>
+{{ end }}

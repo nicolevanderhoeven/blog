@@ -1,0 +1,20 @@
+{{- /* "On stage": the latest year's talks from the Speaking page (lines like
+     "07/12   **[Event](url)**: (Place) _[Talk](link)_"), newest first. */ -}}
+{{- with site.GetPage "/speaking" -}}
+{{- $sp := . -}}
+{{- with findRESubmatch `(?s)\n## (\d{4})\s*\n(.*?)(?:\n## |\z)` .RawContent 1 -}}
+{{- $year := index (index . 0) 1 }}{{ $block := index (index . 0) 2 -}}
+{{- $talks := findRESubmatch `(?m)^(\d\d)/(\d\d)\s+\*\*\[([^\]]+)\]\([^)]*\)\*\*:?\s*\(([^)]+)\)\.?\s*_\[([^\]]+)\]\(([^)]+)\)_` $block -}}
+{{- with $talks }}
+<div aria-labelledby="on-stage">
+  <h2 class="sec" id="on-stage">On stage, {{ $year }}</h2>
+  <ul class="talks">
+    {{- range first 6 (collections.Reverse .) }}
+    <li><span class="td">{{ index . 1 }}.{{ index . 2 }}</span><span><a href="{{ index . 6 }}"><strong>{{ index . 5 | markdownify }}</strong></a><br><em>{{ index . 3 | markdownify }}</em>, {{ index . 4 }}</span></li>
+    {{- end }}
+  </ul>
+  <p class="more"><a href="{{ $sp.RelPermalink }}">Every talk →</a></p>
+</div>
+{{- end -}}
+{{- end -}}
+{{- end -}}

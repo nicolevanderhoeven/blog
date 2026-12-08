@@ -1,0 +1,6 @@
+{{- /* Fenced code: a dark panel with the language label and a Copy button (shown by site.js). */ -}}
+{{- $lang := .Type | default "text" -}}
+<figure class="code" data-lang="{{ $lang }}">
+  <figcaption class="code-head" data-pagefind-ignore><span class="code-lang">{{ $lang }}</span><button class="copy" type="button" hidden>Copy<span class="vh"> {{ $lang }} code</span></button></figcaption>
+  {{- transform.Highlight (strings.TrimSuffix "\n" .Inner) .Type .Options -}}
+</figure>

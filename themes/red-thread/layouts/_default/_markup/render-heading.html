@@ -1,0 +1,10 @@
+{{- /* Section headings. "Step N: Title" gets a small "Step N" kicker; every h2 gets the red thread (CSS). */ -}}
+{{- $text := .Text -}}
+{{- $step := "" -}}
+{{- if eq .Level 2 -}}
+  {{- with findRESubmatch `^Step (\d+):\s*` .PlainText 1 }}{{ $step = index (index . 0) 1 }}{{ end -}}
+  {{- if $step }}{{ $text = replaceRE `^Step \d+:\s*` "" .Text 1 }}{{ end -}}
+{{- end -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ if eq .Level 2 }} data-title="{{ .PlainText }}"{{ end }}{{ if $step }} class="has-num"{{ end }}>
+  {{- if $step }}<span class="num">Step {{ $step }}<span class="vh">:</span></span> {{ end }}{{ $text | safeHTML -}}
+</h{{ .Level }}>

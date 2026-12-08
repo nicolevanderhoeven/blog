@@ -242,20 +242,17 @@ class PostGeneration(unittest.TestCase):
     def test_description_never_injects_hugo_shortcodes(self):
         self.assertNotIn("{{", ap.clean_video_description("see {{< ref x >}}"))
 
-    def test_update_home_page_changes_only_the_last_video_embed(self):
-        page = ('<iframe src="https://www.youtube.com/embed/ZZZZZZZZZZZ"></iframe>\n<section id="videos">\n'
-                '<iframe src="https://www.youtube.com/embed/OLDOLDOLD11" title="x"></iframe>\n</section>\n')
-        with tempfile.TemporaryDirectory() as tmp:
-            for relative in ap.HOME_PAGES:
-                path = Path(tmp) / relative
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(page)
-            changed = ap.update_home_page(Path(tmp), "NEWNEWNEW11")
-            result = (Path(tmp) / ap.HOME_PAGES[0]).read_text()
-        self.assertEqual(changed, list(ap.HOME_PAGES))
-        self.assertIn("embed/NEWNEWNEW11", result)
-        self.assertIn("embed/ZZZZZZZZZZZ", result)
-        self.assertNotIn("OLDOLDOLD11", result)
+    def test_home_page_is_not_rewritten(self):
+        # The theme picks the newest post with a YouTube embed for the home page itself,
+        # so the script no longer edits templates.
+        self.assertFalse(hasattr(ap, "update_home_page"))
+        self.assertFalse(hasattr(ap, "HOME_PAGES"))
+
+    def test_pr_body_names_the_new_home_page_video(self):
+        item = video()
+        body = ap.pr_body([item], {id(item): "x.md"}, ap.load_config(), None, item)
+        self.assertIn("## Home page", body)
+        self.assertIn(item.url, body)
 
 
 class EndToEnd(unittest.TestCase):
@@ -265,9 +262,6 @@ class EndToEnd(unittest.TestCase):
             (repo / "content" / "blog").mkdir(parents=True)
             transcripts.mkdir()
             (transcripts / "2026-11-05T04:44:12Z-x.md").write_text(TRANSCRIPT)
-            for relative in ap.HOME_PAGES:
-                (repo / relative).parent.mkdir(parents=True, exist_ok=True)
-                (repo / relative).write_text('<section id="videos"><iframe src="https://www.youtube.com/embed/OLDOLDOLD11"></iframe></section>')
             original = ap.gather
             ap.gather = lambda args, config, now: ap.load_developer_advocacy(transcripts, config, NOW)
             self.addCleanup(setattr, ap, "gather", original)
@@ -278,7 +272,8 @@ class EndToEnd(unittest.TestCase):
             self.assertEqual((out / "pr-title.txt").read_text(), "New: 1 video")
             posts = list((repo / "content" / "blog").glob("*.md"))
             self.assertEqual(len(posts), 1)
-            self.assertIn("embed/TjzXIMfLSTg", (repo / ap.HOME_PAGES[0]).read_text())
+            self.assertIn("TjzXIMfLSTg", (out / "pr-body.md").read_text())
+            self.assertFalse((repo / "layouts").exists())
             self.assertIn("content/blog/%s" % posts[0].name, (out / "pr-body.md").read_text())
             # "Merge" the PR: the post is now on the site, so a second run is a no-op.
             self.assertEqual(ap.main(argv), 0)

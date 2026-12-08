@@ -1,0 +1,18 @@
+{{- /* The always-visible outline: a sticky column on wide screens (the thread grows with reading
+     progress) and a compact sticky bar on narrow ones. Context: (dict "items" … "label" "In this story"). */ -}}
+{{- $items := .items -}}
+{{- $label := .label | default "In this story" -}}
+<div class="toc-col" data-pagefind-ignore>
+  <nav class="toc" aria-labelledby="toc-k" data-outline>
+    <p class="toc-k" id="toc-k">{{ $label }}</p>
+    <div class="toc-thread" data-outline-progress aria-hidden="true"><i></i></div>
+    {{ partial "outline-list.html" $items }}
+  </nav>
+</div>
+<details class="toc-box" data-outline-box data-pagefind-ignore>
+  <summary><span class="tb-k">{{ $label }}</span><span class="tb-cur" data-outline-current>Introduction</span><span class="tb-n" data-outline-count></span></summary>
+  <nav aria-label="{{ $label }} (compact)" data-outline>
+    {{ partial "outline-list.html" $items }}
+  </nav>
+  <div class="tb-bar" data-outline-progress aria-hidden="true"><i></i></div>
+</details>

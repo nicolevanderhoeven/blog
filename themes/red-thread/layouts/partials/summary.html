@@ -1,0 +1,13 @@
+{{- /* A plain-text summary for lists: the description, else the first paragraph of prose
+     (shortcodes, raw HTML, images and headings skipped), trimmed to about 170 characters. */ -}}
+{{- $s := .Description -}}
+{{- if not $s -}}
+  {{- $raw := .RawContent | replaceRE `(?s)\{\{<\s*rawhtml\s*>\}\}.*?\{\{<\s*/rawhtml\s*>\}\}` "" | replaceRE `\{\{[<%].*?[>%]\}\}` "" | replaceRE `!\[[^\]]*\]\([^)]*\)` "" -}}
+  {{- range split $raw "\n\n" -}}
+    {{- $p := trim . " \n\t" -}}
+    {{- if and (not $s) $p (not (hasPrefix $p "#")) (not (hasPrefix $p "<")) (not (hasPrefix $p "```")) (not (hasPrefix $p "|")) -}}
+      {{- $s = $p | markdownify | plainify | htmlUnescape -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($s | replaceRE `\s+` " " | strings.TrimSpace | truncate 170 "…") -}}

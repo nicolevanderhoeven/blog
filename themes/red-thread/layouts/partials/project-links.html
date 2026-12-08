@@ -1,0 +1,6 @@
+{{- $p := . -}}
+<ul class="project-links">
+  {{ with $p.Params.live }}<li><a class="btn" href="{{ . }}">{{ $p.Params.live_label | default "Live" }}</a></li>{{ end }}
+  {{ with $p.Params.repo }}<li><a class="btn btn-quiet" href="{{ . }}">Source code</a></li>{{ end }}
+  {{ with $p.Params.dashboard }}<li><a class="btn btn-quiet" href="{{ . }}">Dashboard</a></li>{{ end }}
+</ul>

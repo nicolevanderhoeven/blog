@@ -1,0 +1,4 @@
+name = "Red Thread"
+license = "MIT"
+description = "Editorial theme for nicolevanderhoeven.com: an indie-magazine look with a wavy red thread, light and dark schemes, and an always-visible post outline."
+min_version = "0.141.0"
