@@ -106,10 +106,6 @@ weight = 9
     name = "Grafana on YouTube"
     icon = "youtube"
     link = "https://youtube.com/@grafana"
-  [[params.social]]
-    name = "Lucky Dippers on YouTube"
-    icon = "youtube"
-    link = "https://youtube.com/c/luckydippers"
 
 [related]
     threshold = 0 
