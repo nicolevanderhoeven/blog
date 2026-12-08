@@ -253,10 +253,7 @@ Now you know how to plan a murder in Grafana. The only question left is whether 
 ## Floor Security left a terminal on.
 
 {{< rawhtml >}}
-<p class="codepen" data-height="500" data-default-tab="result" data-slug-hash="qEmLrgZ" data-user="nicolevanderhoeven" style="height: 500px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: 2px solid; margin: 1em 0; padding: 1em;">
-  <span>See the Pen <a href="https://codepen.io/nicolevanderhoeven/pen/qEmLrgZ">Floor Security left a terminal on.</a> by Nicole van der Hoeven (<a href="https://codepen.io/nicolevanderhoeven">@nicolevanderhoeven</a>) on <a href="https://codepen.io">CodePen</a>.</span>
-</p>
-<script async src="https://public.codepenassets.com/embed/index.js"></script>
+<iframe src="/minimystery/floor-security/" title="Floor Security night archive terminal: a mini murder mystery" width="100%" height="520" loading="lazy" style="border: 2px solid #344442; border-radius: 4px; background: #101b1d;"></iframe>
 {{< /rawhtml >}}
 
 If the terminal doesn't load, [open it on CodePen](https://codepen.io/nicolevanderhoeven/pen/qEmLrgZ).
