@@ -10,7 +10,7 @@ Below is a list of places I've spoken at, including conferences, events, and pod
 
 ## Upcoming
 
-No more talks are planned for the rest of 2026.
+16/03   **[KubeCon + CloudNativeCon Europe 2027](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/?id=1359151)**: (Barcelona, Spain) _[The Defiant Jazz Incident: Solving an Observability Murder Mystery with MCP and OpenTelemetry](https://events.linuxfoundation.org/kubecon-cloudnativecon-europe/program/schedule/?id=1359151)_ (English).
 
 ## 2026
 
