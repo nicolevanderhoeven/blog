@@ -4,6 +4,9 @@
      takes the cover. Writing must have at least 400 words, so short "Originally posted here" stubs never take it;
      video kinds have no floor. */ -}}
 {{- $cover := false -}}
+{{- /* A post can pin itself as the cover with `featured: true` in its front matter (newest featured post wins);
+     with no featured post, the newest-entry rule below applies. */ -}}
+{{- range $posts }}{{ if and (not $cover) .Params.featured }}{{ $cover = . }}{{ end }}{{ end -}}
 {{- range $posts }}{{ if not $cover }}{{ $k := partialCached "kind.html" . .RelPermalink }}{{ if or (ne $k.kind "post") (ge .WordCount 400) }}{{ $cover = . }}{{ end }}{{ end }}{{ end -}}
 {{- /* On screen: the newest posts that embed a YouTube video, leaving out the cover so nothing shows twice. */ -}}
 {{- $videos := slice -}}
