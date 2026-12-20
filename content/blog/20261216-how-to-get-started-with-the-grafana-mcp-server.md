@@ -2,6 +2,7 @@
 title: "How to get started with the Grafana MCP server"
 date: 2026-12-16T16:00:35+00:00
 draft: false
+featured: true
 tags: ["grafana", "grafana labs", "english", "video", "mcp", "gcx", "ai", "loki", "prometheus", "tempo", "defiant jazz"]
 ---
 
