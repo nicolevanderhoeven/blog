@@ -8,11 +8,12 @@
   {{- $description = .Summary | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace | truncate 160 -}}
 {{- end -}}
 {{- if not $description }}{{ $description = $site.Params.description }}{{ end -}}
-{{- /* Share image: front matter images, else the project card image, else the site default. */ -}}
+{{- /* Share image: front matter images, else image, else the thumbnail of the first YouTube embed, else the site default. */ -}}
 {{- $image := "" -}}
 {{- $ownImage := false -}}
 {{- with .Params.images }}{{ $image = index . 0 }}{{ $ownImage = true }}
 {{- else with .Params.image }}{{ $image = . }}{{ $ownImage = true }}
+{{- else with findRESubmatch `\{\{<\s*youtube\s+(?:id=")?([A-Za-z0-9_-]{6,})` .RawContent 1 }}{{ $image = printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" (index (index . 0) 1) }}{{ $ownImage = true }}
 {{- else with $site.Params.images }}{{ $image = index . 0 }}{{ end -}}
 <head>
   <meta charset="utf-8">
