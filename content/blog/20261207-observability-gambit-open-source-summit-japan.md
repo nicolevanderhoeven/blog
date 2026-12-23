@@ -7,6 +7,8 @@ tags: ["observability", "opentelemetry", "ai", "chess", "open source summit", "s
 
 Today I gave my talk **The Observability Gambit: Can Traces Predict When an LLM Blunders?** at Open Source Summit Japan in Tokyo. It was in the Main Hall, from 15:40 to 16:20 JST, and I gave it together with my mentee and co-presenter [Sonal Gaud](https://github.com/sonalgaud12).
 
+{{< youtube jLAEidpfwxE >}}
+
 ![Nicole van der Hoeven and Sonal Gaud at the Open Source Summit Japan lectern, with The Observability Gambit title slide on the big screen](/assets/20261207-oss-japan-01-stage.jpg)
 
 ## The project
@@ -34,6 +36,7 @@ So, what predicts a blunder best? All three together: context, evaluation, telem
 
 ## Links
 
+- [Recording: The Observability Gambit: Can Traces Predict When an LLM Blunders? - N. van der Hoeven & S. Gaud](https://www.youtube.com/watch?v=jLAEidpfwxE), on the Linux Foundation's YouTube channel
 - [Slides](https://gra.fan/gambitslides), on Grafana Play
 - [Observability Gambit project page](/projects/observability-gambit/)
 - [Play and explore the game](https://gambit.gra.fan)
@@ -41,5 +44,3 @@ So, what predicts a blunder best? All three together: context, evaluation, telem
 - [Observability Gambit dataset](https://huggingface.co/datasets/nicolevdh/observability-gambit) on Hugging Face: 2,200 games, 78,744 agent moves and 22,272 positions, CC BY 4.0
 - [Kaggle Game Arena chess, graded](https://huggingface.co/datasets/nicolevdh/kaggle-game-arena-chess-graded) on Hugging Face: Kaggle Game Arena chess moves graded with Stockfish, 946,931 moves and 631,813 positions, CC BY 4.0
 - [gambit-data](https://github.com/nicolevanderhoeven/gambit-data), the raw recordings
-
-The session recording will be added here when the Linux Foundation publishes it, which usually takes a few weeks.
