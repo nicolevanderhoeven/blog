@@ -36,6 +36,7 @@ So, what predicts a blunder best? All three together: context, evaluation, telem
 
 ## Links
 
+- [Findings write-up: The Observability Gambit: Telemetry, Difficulty and Evaluation as Predictors of LLM Chess Blunders](/blog/20261228-the-observability-gambit-telemetry-difficulty-and-evaluation-as-predictors-of-llm-chess-blunders/)
 - [Recording: The Observability Gambit: Can Traces Predict When an LLM Blunders? - N. van der Hoeven & S. Gaud](https://www.youtube.com/watch?v=jLAEidpfwxE), on the Linux Foundation's YouTube channel
 - [Slides](https://gra.fan/gambitslides), on Grafana Play
 - [Observability Gambit project page](/projects/observability-gambit/)
