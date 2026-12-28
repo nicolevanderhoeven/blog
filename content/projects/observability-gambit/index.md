@@ -49,12 +49,17 @@ The games and their grades are public, under CC BY 4.0:
 - [kaggle-game-arena-chess-graded](https://huggingface.co/datasets/nicolevdh/kaggle-game-arena-chess-graded) on Hugging Face: Kaggle Game Arena chess moves graded with Stockfish, 946,931 moves and 631,813 positions.
 - [gambit-data](https://github.com/nicolevanderhoeven/gambit-data) on GitHub: the raw recordings.
 
+## Findings
+
+I wrote up the results of the 2,200 games against Stockfish, which trace signals helped predict blunders, the check against Kaggle Game Arena games, and the OpenTelemetry GenAI contributions. It's in [The Observability Gambit: Telemetry, Difficulty and Evaluation as Predictors of LLM Chess Blunders](/blog/20261228-the-observability-gambit-telemetry-difficulty-and-evaluation-as-predictors-of-llm-chess-blunders/).
+
 ## The talk
 
 Sonal and I presented the project at Open Source Summit Japan 2026 in Tokyo. The [slides](https://gra.fan/gambitslides) are on Grafana Play, and there's a [write-up](/blog/20261207-observability-gambit-open-source-summit-japan/).
 
 ## Links
 
+- [Findings: The Observability Gambit: Telemetry, Difficulty and Evaluation as Predictors of LLM Chess Blunders](/blog/20261228-the-observability-gambit-telemetry-difficulty-and-evaluation-as-predictors-of-llm-chess-blunders/)
 - [Source code on GitHub](https://github.com/sonalgaud12/Observability-Gambit)
 - [Play and explore the game](https://gambit.gra.fan)
 - [Slides on Grafana Play](https://gra.fan/gambitslides)
