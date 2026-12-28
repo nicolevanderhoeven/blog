@@ -2,6 +2,7 @@
 title: "The Observability Gambit: Telemetry, Difficulty and Evaluation as Predictors of LLM Chess Blunders"
 date: 2026-12-28T00:00:00+00:00
 draft: false
+featured: true
 images: ['/assets/20261228-observability-gambit-hero.png']
 tags: ["observability", "opentelemetry", "ai", "llm", "chess", "evaluation", "research"]
 ---
