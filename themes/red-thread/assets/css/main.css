@@ -111,6 +111,7 @@ h1, h2, h3, .cover-h, .deck, .cover-deck { text-wrap: balance; }
 .cover-story figure { margin: 0; }
 .cover-story .yt { margin: 0; }
 .cover-story figure:not(.yt) img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--paper2); }
+.cover-story.cover-hero figure:not(.yt) img { aspect-ratio: auto; height: auto; object-fit: contain; }
 figcaption { font: 400 .85rem/1.4 var(--ui); color: var(--muted); margin-top: .5rem; }
 .letter { border-left: 1px solid var(--paper2); padding-left: 2.4rem; }
 .portrait { margin: 0; }

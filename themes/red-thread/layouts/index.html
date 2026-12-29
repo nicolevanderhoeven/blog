@@ -23,7 +23,7 @@
   {{- $tags := slice }}{{ range .Params.tags }}{{ $tags = $tags | append (lower .) }}{{ end -}}
   {{- $asWriting := and (or .Params.image .Params.images) (not (in $tags "video")) -}}
   {{- if $asWriting }}{{ $k = dict "kind" "post" "label" "Writing" "youtube" "" }}{{ end -}}
-  <article class="cover-story{{ if $k.youtube }} cover-video{{ end }}">
+  <article class="cover-story{{ if $k.youtube }} cover-video{{ end }}{{ if $asWriting }} cover-hero{{ end }}">
     <p class="kick"><span class="k-{{ $k.kind }}">Cover story</span> · {{ $k.label }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
     <h2 class="cover-h"><a href="{{ .RelPermalink }}">{{ $title }}</a></h2>
     <p class="cover-deck">{{ if and $asWriting $sub }}{{ $sub }}{{ else }}{{ with $sub }}{{ . }}: {{ end }}{{ with $p.deck }}{{ . }}{{ else }}{{ partialCached "summary.html" $c $c.RelPermalink }}{{ end }}{{ end }}</p>
